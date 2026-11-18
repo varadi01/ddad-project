@@ -1,0 +1,7 @@
+CrewID,CrewName,DailyCapacityHours,HasLiftCertificate
+C01,Green Team A,8,TRUE
+C02,Green Team B,8,FALSE
+C03,Building Services,7.5,TRUE
+C04,Groundskeepers North,8,FALSE
+C05,Evening Crew,6,FALSE
+C06,Alföld Contractor Kft.,10,TRUE

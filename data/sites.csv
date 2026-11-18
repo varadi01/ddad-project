@@ -1,0 +1,9 @@
+SiteID,SiteName,City,Latitude,Longitude,MaxHoursPerJob
+S01,Main Campus Quad,Debrecen,47.5535,21.6215,6
+S02,Botanical Garden,Debrecen,47.5572,21.6187,8
+S03,Sports Park,Debrecen,47.5428,21.6402,6
+S04,Medical Campus Courtyard,Debrecen,47.5594,21.6033,4
+S05,Nyíregyháza Training Centre,Nyíregyháza,47.9553,21.7167,5
+S06,Hajdúböszörmény Field Station,Hajdúböszörmény,47.6731,21.5168,8
+S07,Library Roof Terrace,Debrecen,47.5530,21.6232,4
+S08,Kismacs Agricultural Test Farm,Debrecen,47.6012,21.5893,8

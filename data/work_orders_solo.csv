@@ -1,0 +1,25 @@
+WorkOrderID,SiteID,CrewID,WorkDate,PlannedHours,Outdoor,RequestText
+WO-2601,S05,C06,2026-09-14,3,TRUE,Clean the gutters above the bike racks.
+WO-2602,S01,C02,2026-10-19,2,TRUE,Prune the overhanging branches near the greenhouse. Needs the cherry picker.
+WO-2603,S04,C06,2026-09-07,5,TRUE,Grass needs cutting on the car park. No ladder needed.
+WO-2604,S03,C03,2026-09-28,3,FALSE,Mow the lawn around the north wall.
+,S03,C03,2026-09-28,3,FALSE,Repaint the railings along the visitor path. Broken glass on the ground.
+WO-2605,S02,C04,2026-09-21,5,TRUE,Remove a dead branch from the oak by the greenhouse. Needs the cherry picker.
+WO-2606,S06,C03,2026-10-19,4,TRUE,Grass needs cutting on the main entrance. Surface is slippery after watering.
+WO-2607,S07,C03,2026-09-04,4,TRUE,Fix loose paving stones on the path to the greenhouse.
+WO-2606,S05,C06,2026-09-14,3,TRUE,Grass needs cutting on the car park.
+WO-2608,S06,C03,2026-10-02,5,TRUE,Gutters over the north wall are blocked with leaves. Ladder work up to about 6 m.
+WO-2609,S06,C06,2026-09-29,4,FALSE,Repaint the railings along the visitor path. Broken glass on the ground.
+WO-2663,S09,C06,2026-09-29,4,FALSE,Gutters over the terrace are blocked with leaves. No ladder needed.
+WO-2610,S04,C06,2026-10-20,4.5,TRUE,Clean the gutters above the north wall. Access only from the roof. Overhead power line close to the tree.
+WO-2611,S07,C02,2026-10-20,3,TRUE,Remove a dead branch from the oak by the greenhouse. Everything is reachable from the ground.
+WO-2612,S05,C04,2026-09-08,4,TRUE,Clean the gutters above the car park. Access only from the roof. Careful: wasp nest nearby.
+WO-2664,S07,C03,2026-02-30,4,TRUE,Repaint the railings along the car park.
+WO-2613,S08,C01,2026-10-16,1.5,TRUE,Move the outdoor furniture from the car park to storage. Hand tools are enough. Surface is slippery after watering.
+WO-2614,S04,C06,2026-10-07,4,FALSE,Gutters over the pond are blocked with leaves. Needs the cherry picker.
+WO-2615,S05,C03,2026-09-23,2,TRUE,Remove a dead branch from the oak by the bike racks. Hand tools are enough.
+WO-2665,S04,C06,2026-10-20,"4,5",TRUE,Check the irrigation timer at the north wall. Everything is reachable from the ground.
+WO-2616,S08,C04,2026-10-05,3,TRUE,Prune the overhanging branches near the main entrance. Access only from the roof.
+WO-2617,S05,C06,2026-09-02,2,TRUE,Move the outdoor furniture from the pond to storage. Everything is reachable from the ground.
+WO-2666,S05,C03,2026-09-23,2,1,Grass needs cutting on the car park.
+WO-2618,S01,C06,2026-09-22,1.5,TRUE,Grass needs cutting on the pond.

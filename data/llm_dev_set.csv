@@ -1,0 +1,11 @@
+DevID,Text,gold_task_type,gold_work_at_height,gold_hazard_mentioned
+DEV-01,Mow the lawn around the greenhouse.,mowing,false,false
+DEV-02,Prune the overhanging branches near the terrace. Work has to be done from the lift platform.,tree_work,true,false
+DEV-03,Gutters over the bike racks are blocked with leaves. Ladder work up to about 6 m.,gutter_cleaning,true,false
+DEV-04,Repaint the railings along the greenhouse.,painting,false,false
+DEV-05,Fix loose paving stones on the path to the bike racks.,paving_repair,false,false
+DEV-06,Clear fallen leaves from the bike racks. Broken glass on the ground.,leaf_clearing,false,true
+DEV-07,Prune the overhanging branches near the main entrance. Careful: wasp nest nearby.,tree_work,false,true
+DEV-08,Move the outdoor furniture from the main entrance to storage. Broken glass on the ground.,other,false,true
+DEV-09,Repaint the railings along the pond. Work has to be done from the lift platform.,painting,true,false
+DEV-10,Gutters over the bike racks are blocked with leaves.,gutter_cleaning,false,false
