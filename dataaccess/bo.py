@@ -1,0 +1,41 @@
+from enumeration import SiteCols, WorkOrderCols, CrewsCols
+from pandas import DataFrame
+import numpy as np
+
+class DataFrameWrapper:
+    def __init__(self, df: DataFrame):
+        self.df: DataFrame = df
+        self.df["RejectionReason"] = np.empty(df.shape[0], dtype=str)
+
+class SiteWrapper(DataFrameWrapper):
+
+    def __init__(self, df):
+        super().__init__(df)
+
+    id = property(lambda self: self.df[SiteCols.ID.value])
+    name = property(lambda self: self.df[SiteCols.NAME.value])
+    city = property(lambda self: self.df[SiteCols.CITY.value])
+    lat = property(lambda self: self.df[SiteCols.LAT.value])
+    lon = property(lambda self: self.df[SiteCols.LON.value])
+    maxhr = property(lambda self: self.df[SiteCols.MAXHRSPERJOB.value])
+
+class CrewsWrapper(DataFrameWrapper):
+    def __init__(self, df):
+        super().__init__(df)
+
+    id = property(lambda self: self.df[CrewsCols.ID.value])
+    name = property(lambda self: self.df[CrewsCols.NAME.value])
+    dailycap = property(lambda self: self.df[CrewsCols.DAILYCAPHRS.value])
+    liftcert = property(lambda self: self.df[CrewsCols.LIFTCERT.value])
+
+class WorkOrderWrapper(DataFrameWrapper):
+    def __init__(self, df):
+        super().__init__(df)
+
+    id = property(lambda self: self.df[WorkOrderCols.ID.value])
+    siteId = property(lambda self: self.df[WorkOrderCols.SITEID.value])
+    crewid = property(lambda self: self.df[WorkOrderCols.CREWID.value])
+    date = property(lambda self: self.df[WorkOrderCols.DATE.value])
+    plannedhrs = property(lambda self: self.df[WorkOrderCols.PLANNEDHOURS.value])
+    outdoor = property(lambda self: self.df[WorkOrderCols.OUTDOOR.value])
+    reqtxt = property(lambda self: self.df[WorkOrderCols.REQTXT.value])
