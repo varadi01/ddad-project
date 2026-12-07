@@ -6,6 +6,7 @@ from bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
 from enumeration import WorkOrderCols, CrewsCols, SiteCols
 
 RR = "RejectionReason"
+DATA_DIR = "../data/"
 
 def flag_invalid(wo_wrapper: WorkOrderWrapper, crews_wrapper: CrewsWrapper, site_wrapper: SiteWrapper):
     for w in [site_wrapper, crews_wrapper, wo_wrapper]:
@@ -44,6 +45,9 @@ def flag_unknown_references(wow: WorkOrderWrapper, cw: CrewsWrapper, sw: SiteWra
             wow.df.loc[index, RR] = "UNKNOWN_REFERENCE"
 
 def flag_invalid_wow(wow: WorkOrderWrapper):
+    #Majd módosítod, csak most ad hoc erre jöttem rá
+    sites = pandas.read_csv(DATA_DIR + "sites.csv")
+    site_u = set(sites['SiteID'])
     for index, _ in iterate_without_flag(wow):
         element = wow.df.loc[index]
 
@@ -54,9 +58,16 @@ def flag_invalid_wow(wow: WorkOrderWrapper):
         failed = False
         if not isinstance(element[WorkOrderCols.ID.value], str):
             failed = True
-        if not is_real(element[WorkOrderCols.PLANNEDHOURS.value], .5, 12):
+        if not is_real(element[WorkOrderCols.PLANNEDHOURS.value]):
             failed = True
         if element[WorkOrderCols.OUTDOOR.value]  not in ('TRUE', 'FALSE', True, False):
+            failed = True       
+            
+        #Ez lemaradt 
+        if pandas.isna(pandas.to_datetime(element[WorkOrderCols.DATE.value], format="%Y-%m-%d", errors="coerce")):
+            failed = True
+        #Ez lemaradt    
+        if element[WorkOrderCols.SITEID.value] not in site_u:
             failed = True
 
         if failed:
@@ -103,7 +114,8 @@ def is_real(num, lowerb = None, upperb = None):
     try:
         numb = float(num)
         res = numpy.isreal(numb)
-    except IndexError:
+    #IndexError, tényleg?
+    except ValueError:
         return False
 
     if lowerb is not None and upperb is not None:

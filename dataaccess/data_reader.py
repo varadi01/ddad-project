@@ -8,7 +8,8 @@ DATA_DIR = "../data/"
 def get_data_from_csv():
     try:
         wo_csv = pandas.read_csv(DATA_DIR + "work_orders_team.csv")
-        wo_csv[WorkOrderCols.PLANNEDHOURS.value] = wo_csv[WorkOrderCols.PLANNEDHOURS.value].str.replace(',', '.').astype(float)
+        #Miért replaceljük, ha az eleve stringként olvassuk be? Pont hogy ez egy megszorítás, hogy csakis floatok legyenek.
+        #wo_csv[WorkOrderCols.PLANNEDHOURS.value] = wo_csv[WorkOrderCols.PLANNEDHOURS.value].str.replace(',', '.').astype(float)
         c_csv = pandas.read_csv(DATA_DIR + "crews.csv")
         s_csv = pandas.read_csv(DATA_DIR + "sites.csv")
     except FileNotFoundError:
