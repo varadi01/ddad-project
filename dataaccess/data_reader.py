@@ -5,7 +5,7 @@ from bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
 
 DATA_DIR = "../data/"
 
-def get_data_from_csv():
+def get_data_from_csv() -> tuple[WorkOrderWrapper, CrewsWrapper, SiteWrapper]:
     try:
         wo_csv = pandas.read_csv(DATA_DIR + "work_orders_team.csv")
         wo_csv[WorkOrderCols.PLANNEDHOURS.value] = wo_csv[WorkOrderCols.PLANNEDHOURS.value].str.replace(',', '.').astype(float)

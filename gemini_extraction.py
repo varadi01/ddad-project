@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 import pandas as pd
-from dataaccess.data_reader import get_data_from_csv
 
 load_dotenv()
 
@@ -56,14 +55,15 @@ def classify_request(request_text):
     prompt = build_prompt(request_text)
     return call_gemini(prompt)
 
+#Cachelést ne felejtsem el.
+#retry
+# Brief 5. pont és a Project Rulesban meg a 3.3-as
+#Validáció
 
 
-def main():
-    wo, _, _ = get_data_from_csv
-    datas = pd.DataFrame(wo.df)
-    
+def extract(wo: pd.DataFrame):
     new_data = pd.DataFrame(columns=['WorkOrderID', 'SiteID', 'CrewID', 'WorkDate', 'PlannedHours', 'Outdoor', "RequestText", "task_type", "work_at_height", "hazard_mentioned"])
-    for _, rows in datas.iterrows():
+    for _, rows in wo.iterrows():
         request_text = rows["RequestText"]
         classification = classify_request(request_text)
         new_data = pd.concat([new_data, pd.DataFrame([{
@@ -81,5 +81,3 @@ def main():
             
     
     new_data.to_csv("./data/classified_work_orders.csv", index=False)
-if __name__ == "__main__":
-    main()

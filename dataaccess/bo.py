@@ -6,8 +6,10 @@ class DataFrameWrapper:
     def __init__(self, df: DataFrame):
         self.df: DataFrame = df
         self.df["RejectionReason"] = np.empty(df.shape[0], dtype=str)
+        self.df[CommonCols.SourceRow.value] = np.asarray(range(2, df.shape[0]+2), dtype=int)
 
     rejres = property(lambda self: self.df[CommonCols.RR.value])
+    sr = property(lambda self: self.df[CommonCols.SourceRow.value])
 
 class SiteWrapper(DataFrameWrapper):
 

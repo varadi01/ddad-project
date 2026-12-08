@@ -5,6 +5,7 @@ class CommonCols(Enum):
     common columns between all bos
     """
     RR = "RejectionReason"
+    SourceRow = "SourceRow"
 
 class SiteCols(Enum):
     ID = "SiteID"
