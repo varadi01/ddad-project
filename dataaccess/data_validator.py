@@ -1,8 +1,8 @@
 import numpy
 import pandas
 
-from bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
-from enumeration import WorkOrderCols, CrewsCols, SiteCols, CommonCols
+from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
+from dataaccess.enumeration import WorkOrderCols, CrewsCols, SiteCols, CommonCols
 
 DATA_DIR = "../data/"
 

@@ -31,3 +31,10 @@ class WorkOrderCols(Enum):
     OUTDOOR = "Outdoor"
     REQTXT = "RequestText"
 
+
+class WeatherCols(Enum):
+    SiteID = "SiteID"
+    Date = "WeatherDate"
+    PrecipMM = "PrecipitationMM"
+    WindMax = "WindMaxKmh"
+
