@@ -1,9 +1,9 @@
 import pandas
-import data_validator
-from enumeration import WorkOrderCols
-from bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
+from . import data_validator
+from .enumeration import WorkOrderCols
+from .bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
 
-DATA_DIR = "../data/"
+DATA_DIR = "./data/"
 
 def get_data_from_csv() -> tuple[WorkOrderWrapper, CrewsWrapper, SiteWrapper]:
     try:

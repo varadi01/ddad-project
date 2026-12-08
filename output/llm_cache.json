@@ -1,0 +1,272 @@
+{
+    "85c7dcc98d46de110f7e575da6a4d10a7a2e8c86aeb2c915d4b9b50bf4781982": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "4f513e4228ed159bbc5de4cf8a0b9e7fa89f42470eda0c009e99216d8135ae4b": {
+        "task_type": "painting",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "040e1ef75b8df8c5810bee90b0cea4f255717ab4991a627d024a69233b0e3599": {
+        "task_type": "tree_work",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "b1019cd4ccc5e53a655cc0527b5ef69c5de25275826976c2173ff3439d280a46": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": true
+    },
+    "2826ed4cb5086d7ac1ef32097a20cc9f3a02869dbaeddc5114d1db8479b6077f": {
+        "task_type": "other",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "12dcca48f1471fbae2e75f6b8bb09d0a1bb9bee055eb0fa50e58feb0eaa1c019": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "2d759b2d1ab8a4261bddc6abd4090f8c54c72d8dc28485c75520ae944972532d": {
+        "task_type": "tree_work",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "747092e93eb4d88760409379636c68a710c8a3dddb6d8b6a43f0bd2d3a8c9b8b": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "9a4b8351d79b73644859add3413373457f366425051b8efa86f3d88fbd8e906d": {
+        "task_type": "paving_repair",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "756b533abf83d4fb3b61fd2b2bd00782011d258f6887dc7fb4061996d593f442": {
+        "task_type": "tree_work",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "93a835c498c03a91528cf832977d635e63cce2f918ce15f4367c1d753ecb2662": {
+        "task_type": "other",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "1786186eb9909f6ec182bcb4e2d9e3bfa992cab3a00d420520236bc32af23ddb": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "6723662d0243ce0d8c2be6f69e520d207669f2f5aacdc7aa0312ce237447d9d1": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "53df740f39c22ae24a8d068b3216476de75d5d36477e697e6d291ec00755d8aa": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "dfbee8bb73375081635b6d7d84f4e8efef3b88e9e87ad14ec9acd2020b8693e2": {
+        "task_type": "painting",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "96277316b9f0f0678363c9f2fb83ae14f965dbc9b7f41c627c344ebf9c0699c9": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "5366071e90f429b58e34f80033f7f8ce8e1bb81b3c938db75e2547c31ab1f201": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "f11487c19d26ee9dc5055bedd13fb9c91581b6e58bebd028ff3c1330ef97498d": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "1420d509606c83eb17042ddfb18f19e65c94d6d7ddb906a3bfd3121897df7880": {
+        "task_type": "leaf_clearing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "ea54ea29ea1be43ce01cfdc0466b1a594848ac2f5fd7807ba9371be5bb7ee5df": {
+        "task_type": "paving_repair",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "bf767c1f4af937f042fda13ec92f9b60d0a9e95b3de70eea1e0dc4ae2c5f043d": {
+        "task_type": "leaf_clearing",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "0a483ca0597c479bedcbb5db475eda1185e6cabc19ca48607a53a9706a6cd65c": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "ed57b183b0c05f175929481c563ec0b92680c4213958a8e3d0ddaf1cf0fd2702": {
+        "task_type": "leaf_clearing",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "ab89b115f82f704d837735b214a5119071a92ac139ea60b3cf3dfe15870f105e": {
+        "task_type": "other",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "0ec8f6967797ac92b95e2084fff50cc19f9a9e5add6e5ad9f96b80f0f8dd5d55": {
+        "task_type": "leaf_clearing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "8b300c3466e2187c01489f98e63d6382a0747cf19bfd1910f000af905412e681": {
+        "task_type": "paving_repair",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "429e9b614a530817caa6d29c7da87edd9163fb5b9ac5ac1d0c95db7850d3ddd3": {
+        "task_type": "painting",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "36aab490e152b7747026ce2f34d1539f5ed01b6c6103a7601b8d0c696e183e26": {
+        "task_type": "tree_work",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "319eb5057e8a1f93e300df5974ebe1f36645e7f5f12a871db8d57bdb7283b3c4": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "90753c4e6c09c601f5e1d729caa0cb527387933560bb83da14357fcce377129d": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "e35c17021bcdfd382db64a11d2fe59898a3f7a5731e4f523f97c0ce66d8d77d0": {
+        "task_type": "tree_work",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "022c3d09c0ff3d32c61305c272537dffb8834d62d450f2f7f514acff3d122c81": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "64343817e9376549407eaa28e19b438cf7477ca17315e803624fd4cfd39c3a93": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "d42f85adc53c8e5279a93596932ba8d62e5e199ae529132aec1da7a866bdfdef": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": true
+    },
+    "8215cb170081ddf4ce1a06c57822db0598d7ea660d60dc9f7ea4f949e0518a07": {
+        "task_type": "other",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "9997794d3010053f427a55c664956c37775173cc6793bf00691bbe7835e845f4": {
+        "task_type": "tree_work",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "3f01f4a364440c198e913ab0f614113fbe4326352ae41c2346508519e8c114b2": {
+        "task_type": "painting",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "3bf3d3d31aacb7f90e8bc04d8c531c609f44d6c56f3fe7b69199791fdce111d8": {
+        "task_type": "paving_repair",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "d16d4a02f46f1dd617bf072196969a6850b44e33355a1692e5132da58ea4c88e": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "fa08835c1d0ec7529fb75f43eb85fef6f06a1df6d57f5261071d7280c3839cef": {
+        "task_type": "painting",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "7b139fdc63ff5a6602e22b3541232c9f382616c6fb50887f886c5e1cb3df24da": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "f85f921c9d4ae435221ae453b9ca06004f6951a1bc3f8a8dad978706df23ff4f": {
+        "task_type": "paving_repair",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "ded1550674f8f797d241078f639a9a1f656a2d37759e69d8ac011d25b7bcda13": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "5239af809c2455002bf7a30ceb5ce116bd1b88f8e8d86f3cef67ae91aa083461": {
+        "task_type": "leaf_clearing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "f34fb35255775208a5db92c3ba02835a3edde1e2ac33bfcbec676fccce378a94": {
+        "task_type": "mowing",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "4a3083c506bec353158bd5e70b8aa47e924be7fa4a4847c29426a69e19ab55d0": {
+        "task_type": "tree_work",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "32664d8407ec4197ff6aac899bab2b4415419dc93b2a0dad4f4958e79f0abd9c": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "ac2af16fc507f87174240dd9f24d91fc2281446555fbcb2fffd07d8d244e02ed": {
+        "task_type": "painting",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "370f2ec3ecda057bf05ef3904341a846ded4eeb362d34c7160044db9f6d3925a": {
+        "task_type": "paving_repair",
+        "work_at_height": false,
+        "hazard_mentioned": false
+    },
+    "a3596b16f71d63e0a0b39b030e8b0a9072518fac2593a8395fc160c2ae30f86b": {
+        "task_type": "leaf_clearing",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "50ae7dd8183c9705691be94437bfef59653a9be3c0e7755e3bef7104ce46de58": {
+        "task_type": "tree_work",
+        "work_at_height": true,
+        "hazard_mentioned": true
+    },
+    "c20779da5fc2e290697a0fddbca02b022c914ec6951cc981a3b92cd136823fbd": {
+        "task_type": "other",
+        "work_at_height": false,
+        "hazard_mentioned": true
+    },
+    "d480dbb6de11d486d842688892898ff004206f3adf6c07c696672ce3b103304b": {
+        "task_type": "painting",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    },
+    "ce9d000e4a4b0c5904512783f169aa70c9e0b4d0e7d99fb1b116476755a88450": {
+        "task_type": "gutter_cleaning",
+        "work_at_height": true,
+        "hazard_mentioned": false
+    }
+}
