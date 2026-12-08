@@ -1,5 +1,10 @@
 from enum import Enum
 
+class CommonCols(Enum):
+    """
+    common columns between all bos
+    """
+    RR = "RejectionReason"
 
 class SiteCols(Enum):
     ID = "SiteID"
@@ -8,6 +13,7 @@ class SiteCols(Enum):
     LAT = "Latitude"
     LON = "Longitude"
     MAXHRSPERJOB = "MaxHoursPerJob"
+
 
 class CrewsCols(Enum):
     ID = "CrewID"

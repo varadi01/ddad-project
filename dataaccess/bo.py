@@ -1,4 +1,4 @@
-from enumeration import SiteCols, WorkOrderCols, CrewsCols
+from enumeration import SiteCols, WorkOrderCols, CrewsCols, CommonCols
 from pandas import DataFrame
 import numpy as np
 
@@ -6,6 +6,8 @@ class DataFrameWrapper:
     def __init__(self, df: DataFrame):
         self.df: DataFrame = df
         self.df["RejectionReason"] = np.empty(df.shape[0], dtype=str)
+
+    rejres = property(lambda self: self.df[CommonCols.RR.value])
 
 class SiteWrapper(DataFrameWrapper):
 
