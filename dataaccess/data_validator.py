@@ -1,10 +1,23 @@
 import numpy
 import pandas
+import pandas as pd
 
 from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
 from dataaccess.enumeration import WorkOrderCols, CrewsCols, SiteCols, CommonCols
 
-DATA_DIR = "../data/"
+DATA_DIR = "../data/" #TODO to envs
+
+def filter_and_extract_invalid(wo_wrapper):
+    recejcted_df = pd.DataFrame()
+    FILE_ROOT = "../output/rejected_rows.csv"
+
+    mask = wo_wrapper.rejres != ''
+    recejcted_df["SourceRow"] = wo_wrapper.sr[mask]
+    recejcted_df["RecordID"] = wo_wrapper.id[mask]
+    recejcted_df["ReasonCode"] = wo_wrapper.rejres[mask]
+
+    recejcted_df.to_csv(FILE_ROOT, mode="w")
+    wo_wrapper.df = wo_wrapper.df[~mask]
 
 def flag_invalid(wo_wrapper: WorkOrderWrapper, crews_wrapper: CrewsWrapper, site_wrapper: SiteWrapper):
     for w in [site_wrapper, crews_wrapper, wo_wrapper]:
@@ -17,7 +30,7 @@ def flag_invalid(wo_wrapper: WorkOrderWrapper, crews_wrapper: CrewsWrapper, site
     flag_invalid_site(site_wrapper)
 
 
-def iterate_without_flag(w):
+def _iterate_without_flag(w):
     if isinstance(w, DataFrameWrapper):
         asd = w.rejres
         return w.df[w.rejres == ""].iterrows()
@@ -26,24 +39,24 @@ def iterate_without_flag(w):
 
 def flag_missing_id(wrapper: DataFrameWrapper):
     missing = wrapper.df[pandas.isna(wrapper.id)]
-    for index, _ in iterate_without_flag(missing):
+    for index, _ in _iterate_without_flag(missing):
         wrapper.df.loc[index, CommonCols.RR.value] = "MISSING_ID"
 
 def flag_duplicate_id(w):
     seen_ids = set()
-    for index, _ in iterate_without_flag(w):
+    for index, _ in _iterate_without_flag(w):
         if w.id[index] not in seen_ids:
             seen_ids.add(w.id[index])
         else:
             w.df.loc[index, CommonCols.RR.value] = "DUPLICATE_ID"
 
 def flag_unknown_references(wow: WorkOrderWrapper, cw: CrewsWrapper, sw: SiteWrapper):
-    for index, _ in iterate_without_flag(wow):
+    for index, _ in _iterate_without_flag(wow):
         if wow.crewid[index] not in cw.id.values or wow.siteId[index] not in sw.id.values:
             wow.df.loc[index, CommonCols.RR.value] = "UNKNOWN_REFERENCE"
 
 def flag_invalid_wow(wow: WorkOrderWrapper):
-    for index, _ in iterate_without_flag(wow):
+    for index, _ in _iterate_without_flag(wow):
         element = wow.df.loc[index]
         failed = False
         if not isinstance(element[WorkOrderCols.ID.value], str):
@@ -62,7 +75,7 @@ def flag_invalid_wow(wow: WorkOrderWrapper):
             wow.df.loc[index, CommonCols.RR.value] = "INVALID_VALUE"
 
 def flag_invalid_crew(crew: CrewsWrapper):
-    for index, _ in iterate_without_flag(crew):
+    for index, _ in _iterate_without_flag(crew):
         element = crew.df.loc[index]
         failed = False
         if not isinstance(element[CrewsCols.ID.value], str):
@@ -79,7 +92,7 @@ def flag_invalid_crew(crew: CrewsWrapper):
 
 
 def flag_invalid_site(site: SiteWrapper):
-    for index, _ in iterate_without_flag(site):
+    for index, _ in _iterate_without_flag(site):
         element = site.df.loc[index]
         failed = False
         if not isinstance(element[SiteCols.ID.value], str):

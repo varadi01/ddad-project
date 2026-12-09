@@ -30,6 +30,9 @@ class WorkOrderCols(Enum):
     PLANNEDHOURS = "PlannedHours"
     OUTDOOR = "Outdoor"
     REQTXT = "RequestText"
+    WAH = "work_at_height"
+    HM = "hazard_mentioned"
+    TT = "task_type"
 
 
 class WeatherCols(Enum):

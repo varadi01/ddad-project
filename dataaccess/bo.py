@@ -11,6 +11,9 @@ class DataFrameWrapper:
     rejres = property(lambda self: self.df[CommonCols.RR.value])
     sr = property(lambda self: self.df[CommonCols.SourceRow.value])
 
+    def serialize_to_tuples(self):
+        return list(self.df.itertuples(index=False, name=None))
+
 class SiteWrapper(DataFrameWrapper):
 
     def __init__(self, df):

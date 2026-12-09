@@ -1,18 +1,9 @@
-from enum import Enum
-
 import pandas as pd
 from pandas import DataFrame
-
-from dataaccess.data_reader import get_weather_data
 from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
 from dataaccess.enumeration import WorkOrderCols, WeatherCols, CrewsCols, SiteCols, CommonCols
 import numpy as np
-from dataaccess.data_reader import get_data_from_csv
-
-class WOExtra(Enum):
-    WAH = "work_at_height"
-    HM = "hazard_mentioned"
-    TT = "task_type"
+from dataaccess.repository import get_sqlite_session, get_weather_data
 
 def _get_attr(df_like, attr):
     try:
@@ -25,8 +16,8 @@ def _get_attr(df_like, attr):
     return None
 
 def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrapper):
-    weather_data = get_weather_data() #move
-
+    session = get_sqlite_session()
+    weather_data = get_weather_data(session)
     flags = []
     for i, row in workOrdersDf.iterrows():
         try: #TODO remove once we get gemini results
@@ -111,7 +102,7 @@ def _add_R1_flag(flags, row, related_weather):
 
 
 def _add_R2_flag(flags, row, related_crew):
-    if (_get_attr(row, WOExtra.WAH) in ('TRUE', True)
+    if (_get_attr(row, WorkOrderCols.WAH) in ('TRUE', True)
             and _get_attr(related_crew, CrewsCols.LIFTCERT) in ('FALSE', False)):
         flag = {
             "RecordID": _get_attr(row, WorkOrderCols.ID),
@@ -151,7 +142,7 @@ def _add_R4_flag(flags, row, related_crew, orders_on_day):
 def _add_R5_flag(flags, row):
     if (_get_attr(row, WorkOrderCols.OUTDOOR) in ('TRUE', True)
             and _get_attr(row, WorkOrderCols.PLANNEDHOURS) >= 4
-            and _get_attr(row, WOExtra.HM) in ('TRUE', True)):
+            and _get_attr(row, WorkOrderCols.HM) in ('TRUE', True)):
         flag = {
             "RecordID": _get_attr(row, WorkOrderCols.ID),
             "RuleID": "R5",
@@ -170,6 +161,6 @@ def _get_aggregations_for_case(related_flags):
     return "Medium", 0.6
 
 
-if __name__ == "__main__":
-    wo, c, s = get_data_from_csv()
-    assert_rules(wo.df[wo.df[CommonCols.RR.value] == ''], c, s)
+# if __name__ == "__main__":
+#     wo, c, s = get_data_from_csv()
+#     assert_rules(wo.df[wo.df[CommonCols.RR.value] == ''], c, s)

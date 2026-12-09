@@ -1,11 +1,13 @@
 from pathlib import Path
+
 import openmeteo_requests
 import pandas as pd
 import requests_cache
 from retry_requests import retry
-import sqlite3
+from dataaccess.repository import insert_weather, get_sqlite_session, get_site_data
+from dataaccess.bo import SiteCols
 
-OUTPUT_DIR = Path("output")
+OUTPUT_DIR = Path("output") #TODO to env
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CACHE_DIR = OUTPUT_DIR / "api_cache"
@@ -15,37 +17,17 @@ cache_session = requests_cache.CachedSession(str(CACHE_DIR / "weather_cache"), e
 retry_session = retry(cache_session, retries = 5, backoff_factor = 0.2)
 openmeteo = openmeteo_requests.Client(session = retry_session)
 
-site_df = pd.read_csv("./data/sites.csv")
+site_df = pd.read_csv("./data/sites.csv") #TODO from DB
 url = "https://archive-api.open-meteo.com/v1/archive"
 
-db_path = OUTPUT_DIR / "project.sqlite"
-connect = sqlite3.connect(db_path)
-cursor = connect.cursor()
-
-def setup_database():
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS api_weather (
-            SiteID TEXT,
-            WeatherDate TEXT,
-            PrecipitationMM REAL,
-            WindMaxKmh REAL,
-            PRIMARY KEY (SiteID, WeatherDate)
-        )
-    """)
-    connect.commit()
-
-def save_into_database(site_id, date, prec, wsmax):
-    sql = """INSERT INTO api_weather(SiteID, WeatherDate, PrecipitationMM, WindMaxKmh) VALUES(?,?,?,?)"""
-    cursor.execute(sql, (site_id, date, prec, wsmax))
-    connect.commit()
-
-def main():
-    setup_database()
+def get_and_save_weather():
+    session = get_sqlite_session()
+    site_df = get_site_data(session)
     
     for _, row in site_df.iterrows():
-        site_id = row["SiteID"]
-        latitude = row["Latitude"]
-        longitude = row["Longitude"]
+        site_id = row[SiteCols.ID.value]
+        latitude = row[SiteCols.LAT.value]
+        longitude = row[SiteCols.LON.value]
         
         params = {
             "latitude": latitude,
@@ -75,11 +57,7 @@ def main():
         daily_data["precipitation_sum"] = daily_precipitation_sum
 
         daily_dataframe = pd.DataFrame(data = daily_data)
-        
+
         for _, daily_row in daily_dataframe.iterrows():
             date_str = daily_row["date"].strftime('%Y-%m-%d')
-            save_into_database(site_id, date_str, float(daily_row["precipitation_sum"]), float(daily_row["wind_speed_10m_max"]))
-            
-
-if __name__ == "__main__":
-    main()
+            insert_weather(session, (site_id, date_str, float(daily_row["precipitation_sum"]), float(daily_row["wind_speed_10m_max"])))
