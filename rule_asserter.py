@@ -4,6 +4,7 @@ from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
 from dataaccess.enumeration import WorkOrderCols, WeatherCols, CrewsCols, SiteCols, CommonCols
 import numpy as np
 from dataaccess.repository import get_sqlite_session, get_weather_data
+from file_service import OUTPUT_DIR
 
 def _get_attr(df_like, attr):
     try:
@@ -31,8 +32,12 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     _sort_flags(flags)
 
+    if not flags:
+        print("No cases to flag")
+        return
+
     flags_df = pd.DataFrame(flags)
-    flags_df.to_csv("./output/flags.csv") #todo plus column
+    flags_df.to_csv(OUTPUT_DIR / "flags.csv") #todo plus column
 
     distinct_cases = np.unique(flags_df["RecordID"])
 
@@ -60,7 +65,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
         )
 
     cases_df = pd.DataFrame(cases)
-    cases_df.to_csv("./output/cases.csv")
+    cases_df.to_csv(OUTPUT_DIR / "cases.csv")
 
 def _get_related_crew(wo, crews):
     return crews.df[crews.id == wo[WorkOrderCols.CREWID.value]]
@@ -74,7 +79,9 @@ def _get_related_weather(wo, weather_data):
     return res
 
 def _get_orders_on_this_day(row, df):
-    return df[df[WorkOrderCols.DATE.value] == row[WorkOrderCols.DATE.value]]
+    res = df[df[WorkOrderCols.DATE.value] == row[WorkOrderCols.DATE.value]]
+    res = res[res[WorkOrderCols.CREWID.value] == row[WorkOrderCols.CREWID.value]]
+    return res
 
 
 def _collect_flags(row, related_crew, related_site, related_weather, orders_on_day):
