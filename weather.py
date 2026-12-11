@@ -1,23 +1,15 @@
-from pathlib import Path
-
 import openmeteo_requests
 import pandas as pd
 import requests_cache
 from retry_requests import retry
 from dataaccess.repository import insert_weather, get_sqlite_session, get_site_data
 from dataaccess.bo import SiteCols
-
-OUTPUT_DIR = Path("output") #TODO to env
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-CACHE_DIR = OUTPUT_DIR / "api_cache"
-CACHE_DIR.mkdir(parents=True, exist_ok=True)
+from file_service import CACHE_DIR
 
 cache_session = requests_cache.CachedSession(str(CACHE_DIR / "weather_cache"), expire_after = -1)
 retry_session = retry(cache_session, retries = 5, backoff_factor = 0.2)
 openmeteo = openmeteo_requests.Client(session = retry_session)
 
-site_df = pd.read_csv("./data/sites.csv") #TODO from DB
 url = "https://archive-api.open-meteo.com/v1/archive"
 
 def get_and_save_weather():

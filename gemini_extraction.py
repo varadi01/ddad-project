@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, StrictBool, ValidationError
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types, errors
+from file_service import  OUTPUT_DIR
 
 import pandas as pd
 import httpx
@@ -21,10 +22,7 @@ TEMPERATURE = 0.1
 MAX_API_RETRIES = 3
 MAX_VALIDATION_RETRIES = 1
 
-OUTPUT_PATH = Path("./output")
-OUTPUT_PATH.mkdir(parents=True, exist_ok=True)
-
-CACHE_PATH = OUTPUT_PATH / "llm_cache.json"
+CACHE_PATH = OUTPUT_DIR / "llm_cache.json"
 
 FIELDS = ["task_type", "work_at_height", "hazard_mentioned"]
 BOOL_FIELDS = ["work_at_height", "hazard_mentioned"]

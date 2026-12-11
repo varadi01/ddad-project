@@ -2,23 +2,19 @@ import numpy
 import pandas
 import pandas as pd
 
-from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
-from dataaccess.enumeration import WorkOrderCols, CrewsCols, SiteCols, CommonCols
-
-DATA_DIR = "../data/" #TODO to envs
 from .bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
 from .enumeration import WorkOrderCols, CrewsCols, SiteCols, CommonCols
+from file_service import OUTPUT_DIR
 
 def filter_and_extract_invalid(wo_wrapper):
     recejcted_df = pd.DataFrame()
-    FILE_ROOT = "../output/rejected_rows.csv"
 
     mask = wo_wrapper.rejres != ''
     recejcted_df["SourceRow"] = wo_wrapper.sr[mask]
     recejcted_df["RecordID"] = wo_wrapper.id[mask]
     recejcted_df["ReasonCode"] = wo_wrapper.rejres[mask]
 
-    recejcted_df.to_csv(FILE_ROOT, mode="w")
+    recejcted_df.to_csv(OUTPUT_DIR / "rejected_rows.csv", mode="w")
     wo_wrapper.df = wo_wrapper.df[~mask]
 
 def flag_invalid(wo_wrapper: WorkOrderWrapper, crews_wrapper: CrewsWrapper, site_wrapper: SiteWrapper):
@@ -34,9 +30,7 @@ def flag_invalid(wo_wrapper: WorkOrderWrapper, crews_wrapper: CrewsWrapper, site
 
 def _iterate_without_flag(w):
     if isinstance(w, DataFrameWrapper):
-        asd = w.rejres
         return w.df[w.rejres == ""].iterrows()
-    asd = w[CommonCols.RR.value]
     return w[w[CommonCols.RR.value] == ""].iterrows()
 
 def flag_missing_id(wrapper: DataFrameWrapper):

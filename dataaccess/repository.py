@@ -1,9 +1,7 @@
 import sqlite3
 import pandas
+from file_service import OUTPUT_DIR
 
-from pathlib import Path
-
-OUTPUT_DIR = Path("output") #TODO TO ENV
 db_path = OUTPUT_DIR / "project.sqlite"
 
 def _dict_factory(cursor, row):
@@ -86,7 +84,7 @@ def insert_work_orders(session, df):
         insert_work_order(session, tup)
 
 def insert_work_order(session: tuple[sqlite3.Connection, sqlite3.Cursor],wo_tuple):
-    WorkOrderID, SiteID, CrewID, WorkDate, PlannedHours, Outdoor, RequestText, _, _, _, _, _ = wo_tuple #TODO
+    WorkOrderID, SiteID, CrewID, WorkDate, PlannedHours, Outdoor, RequestText, _, _ = wo_tuple
     connect, cursor = session
     sql = """INSERT INTO work_orders(WorkOrderID,SiteID,CrewID,WorkDate,PlannedHours,Outdoor,RequestText) VALUES(?,?,?,?,?,?,?)"""
     cursor.execute(sql, (WorkOrderID,SiteID,CrewID,WorkDate,PlannedHours,Outdoor,RequestText))
