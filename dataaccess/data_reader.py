@@ -1,7 +1,9 @@
 import pandas
-from . import data_validator
-from .enumeration import WorkOrderCols
-from .bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
+from dataaccess.data_validator import flag_invalid
+from dataaccess.enumeration import WorkOrderCols
+from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
+from pathlib import Path
+import sqlite3
 
 DATA_DIR = "./data/"
 
@@ -15,7 +17,6 @@ def get_data_from_csv() -> tuple[WorkOrderWrapper, CrewsWrapper, SiteWrapper]:
         raise FileNotFoundError("One or more csv files are missing or could not be read")
 
     wow, cw, sw = WorkOrderWrapper(wo_csv), CrewsWrapper(c_csv), SiteWrapper(s_csv)
-    data_validator.flag_invalid(wow, cw, sw)
     return wow, cw, sw
 
 
