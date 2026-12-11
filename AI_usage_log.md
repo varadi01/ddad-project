@@ -15,3 +15,5 @@ And That's all, folks.
 
 
 ## Váradi Máté
+I used Gemini 4 Hydrogen:
+ - To generate unit tests for the rule_asserter module
