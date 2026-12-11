@@ -37,7 +37,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
         return
 
     flags_df = pd.DataFrame(flags)
-    flags_df.to_csv(OUTPUT_DIR / "flags.csv") #todo plus column
+    flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False)
 
     distinct_cases = np.unique(flags_df["RecordID"])
 
@@ -65,7 +65,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
         )
 
     cases_df = pd.DataFrame(cases)
-    cases_df.to_csv(OUTPUT_DIR / "cases.csv")
+    cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False)
 
 def _get_related_crew(wo, crews):
     return crews.df[crews.id == wo[WorkOrderCols.CREWID.value]]
