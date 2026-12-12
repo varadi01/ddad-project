@@ -1,2 +1,5 @@
 .env
 dataaccess/__pycache__/
+.idea
+output/cases.csv
+output/flags.csv
