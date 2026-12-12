@@ -1,0 +1,2 @@
+RunID,RunTimestamp,ProjectID,TotalRows,AcceptedRows,RejectedRows,ExtractionFailed,FlagCount,CaseCount,HighCaseCount,MediumCaseCount,DurationSeconds
+G8I7CL93B796,2026-12-10 19:15:07.151336,P02,66,61,5,0,31,21,20,1,99.744529
