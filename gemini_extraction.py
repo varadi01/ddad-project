@@ -226,7 +226,7 @@ def extract(wo: pd.DataFrame):
 
         if classification is None:
             records.append({
-                "RecordID": record_id,
+                **rows,
                 "task_type": None,
                 "work_at_height": None,
                 "hazard_mentioned": None,
@@ -235,7 +235,7 @@ def extract(wo: pd.DataFrame):
 
         else:
             records.append({
-                "RecordID": record_id,
+                **rows,
                 **classification.model_dump(),
                 "ExtractionStatus": "ok"
             })
@@ -251,7 +251,7 @@ def extract(wo: pd.DataFrame):
             lambda value: normalize(value, field)
         )
 
-    export_data.to_csv(OUTPUT_PATH / "classified_work_orders.csv", index=False)
+    export_data.to_csv(OUTPUT_DIR / "classified_work_orders.csv", index=False)
 
     failed_count = (new_data["ExtractionStatus"] == "failed").sum()
 
@@ -309,6 +309,6 @@ def evaluate_dev_set():
         True: "true", False: "false"
     })
 
-    export_data.to_csv(OUTPUT_PATH / "llm_dev_eval.csv", index=False)
+    export_data.to_csv(OUTPUT_DIR / "llm_dev_eval.csv", index=False)
 
     return df

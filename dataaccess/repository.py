@@ -48,6 +48,12 @@ def get_classified_work_order_data(session):
     data = cursor.fetchall()
     return pandas.DataFrame(data)
 
+def get_severity_data(session):
+    _, cursor = session
+    cursor.execute("SELECT Severity, COUNT(*) as Count FROM cases GROUP BY Severity")
+    data = cursor.fetchall()
+    return pandas.DataFrame(data)
+
 #---
 
 def insert_weather(session: tuple[sqlite3.Connection, sqlite3.Cursor], weather_tuple):
