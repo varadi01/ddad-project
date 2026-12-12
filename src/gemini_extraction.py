@@ -226,7 +226,7 @@ def extract(wo: pd.DataFrame):
 
         if classification is None:
             records.append({
-                "RecordID": record_id,
+                **rows,
                 "task_type": None,
                 "work_at_height": None,
                 "hazard_mentioned": None,
@@ -235,7 +235,7 @@ def extract(wo: pd.DataFrame):
 
         else:
             records.append({
-                "RecordID": record_id,
+                **rows,
                 **classification.model_dump(),
                 "ExtractionStatus": "ok"
             })

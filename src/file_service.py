@@ -13,4 +13,3 @@ class FileService:
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         # DATA_DIR.mkdir(parents=True, exist_ok=True)
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-

@@ -9,13 +9,18 @@ from src.gemini_extraction import *
 from src.flow_caller import call_flow
 from src.file_service import FileService
 from src.run_report import generate_run_report
+from datetime import datetime
+from src.run_report import generate_run_report
+from src.sql_reporter import sql_query_execution
 
 def run():
+    start_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     FileService()
     session = get_sqlite_session()
     recreate_database(session)
 
     word_orders, crews, sites = get_data_from_csv()
+    total_rows = len(word_orders.df)
     insert_crews(session, crews)
     insert_sites(session, sites)
 
@@ -31,12 +36,24 @@ def run():
     if input("Continue with gemini calls? y : n \n") == "n":
         return
 
-    extract(word_orders.df)
+    accepted_rows = len(word_orders.df)
+
+    classified_wo = extract(word_orders.df)
+    insert_classified_work_orders(classified_wo)
     evaluation = evaluate_dev_set()
     print(evaluation)
 
-    classified_wo = pandas.DataFrame() #get
-    assert_rules(classified_wo, crews, sites)
+    flag_count, case_count = assert_rules(classified_wo, crews, sites)
+
+    severity_df = get_severity_data(session)
+    high_severity_count = severity_df[severity_df["Severity"] == "High"]["Count"].values[0]
+
+    sql_query_execution()
+
+    if input("Continue with report generating? y : n \n") == "n":
+        return
+    generate_run_report(start_time, total_rows, accepted_rows, flag_count, case_count, high_severity_count)
+
 
     if input("Continue with calling F1? y : n \n") == "n":
         return

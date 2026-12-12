@@ -37,6 +37,8 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
         return
 
     flags_df = pd.DataFrame(flags)
+    flag_count = len(flags_df)
+    flags_df.to_csv("./output/flags.csv") #todo plus column
     flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False)
 
     distinct_cases = np.unique(flags_df["RecordID"])
@@ -66,6 +68,9 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     cases_df = pd.DataFrame(cases)
     cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False)
+    case_count = len(cases_df)
+
+    return case_count, flag_count
 
 def _get_related_crew(wo, crews):
     return crews.df[crews.id == wo[WorkOrderCols.CREWID.value]]
@@ -88,9 +93,11 @@ def _collect_flags(row, related_crew, related_site, related_weather, orders_on_d
     flags = []
     _add_R1_flag(flags, row, related_weather)
     # _add_R2_flag(flags, row, related_crew)#TODO put back once we get gemini results
+    #Now you can test it.
     _add_R3_flag(flags, row, related_site)
     _add_R4_flag(flags, row, related_crew, orders_on_day)
     # _add_R5_flag(flags, row)#TODO put back once we get gemini results
+    #Now you can test it.
     return flags
 
 
