@@ -1,15 +1,16 @@
 import pandas
 
-from dataaccess.data_reader import get_data_from_csv
-from dataaccess.data_validator import flag_invalid, filter_and_extract_invalid
-from weather import get_and_save_weather
-from dataaccess.repository import recreate_database, get_sqlite_session, insert_crews, insert_sites, insert_work_orders, insert_classified_work_orders
-from rule_asserter import assert_rules
-from gemini_extraction import *
-from flow_caller import call_flow
-from file_service import FileService
+from src.dataaccess.data_reader import get_data_from_csv
+from src.dataaccess.data_validator import flag_invalid, filter_and_extract_invalid
+from src.weather import get_and_save_weather
+from src.dataaccess.repository import recreate_database, get_sqlite_session, insert_crews, insert_sites, insert_work_orders
+from src.rule_asserter import assert_rules
+from src.gemini_extraction import *
+from src.flow_caller import call_flow
+from src.file_service import FileService
+from src.run_report import generate_run_report
 
-def main():
+def run():
     FileService()
     session = get_sqlite_session()
     recreate_database(session)
@@ -44,4 +45,4 @@ def main():
 
     
 if __name__ == "__main__":
-    main()
+    run()

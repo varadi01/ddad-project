@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, StrictBool, ValidationError
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types, errors
-from file_service import  OUTPUT_DIR
+from src.file_service import  OUTPUT_DIR
 
 import pandas as pd
 import httpx
@@ -251,7 +251,7 @@ def extract(wo: pd.DataFrame):
             lambda value: normalize(value, field)
         )
 
-    export_data.to_csv(OUTPUT_PATH / "classified_work_orders.csv", index=False)
+    export_data.to_csv(OUTPUT_DIR / "classified_work_orders.csv", index=False)
 
     failed_count = (new_data["ExtractionStatus"] == "failed").sum()
 
@@ -263,7 +263,7 @@ def extract(wo: pd.DataFrame):
 
 
 def evaluate_dev_set():
-    dev_set = pd.read_csv("./data/llm_dev_set.csv")
+    dev_set = pd.read_csv("../data/llm_dev_set.csv")
     results = []
 
     for _, row in dev_set.iterrows():
@@ -309,6 +309,6 @@ def evaluate_dev_set():
         True: "true", False: "false"
     })
 
-    export_data.to_csv(OUTPUT_PATH / "llm_dev_eval.csv", index=False)
+    export_data.to_csv(OUTPUT_DIR / "llm_dev_eval.csv", index=False)
 
     return df

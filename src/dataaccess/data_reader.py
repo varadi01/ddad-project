@@ -1,7 +1,7 @@
 import pandas
-from dataaccess.enumeration import WorkOrderCols
-from dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
-from file_service import DATA_DIR
+from src.dataaccess.enumeration import WorkOrderCols
+from src.dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
+from src.file_service import DATA_DIR
 
 def get_data_from_csv() -> tuple[WorkOrderWrapper, CrewsWrapper, SiteWrapper]:
     try:

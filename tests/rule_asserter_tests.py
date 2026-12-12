@@ -2,7 +2,7 @@ from enum import Enum
 from pathlib import Path
 import pandas as pd
 import pytest
-import rule_asserter as mod
+from src import rule_asserter as mod
 from pandas.testing import assert_frame_equal
 
 class DummyAttr(Enum):

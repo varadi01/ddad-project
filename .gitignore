@@ -1,6 +1,10 @@
 .env
-dataaccess/__pycache__/
+src/dataaccess/__pycache__/
 .idea
 output/cases.csv
 output/flags.csv
+output/rejected_rows.csv
+output/run_report.csv
+output/llm_dev_eval.csv
+output/classified_work_orders.csv
 database_insertions.py

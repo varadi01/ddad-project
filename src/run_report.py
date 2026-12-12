@@ -1,6 +1,7 @@
 import string
 import random
 import pandas as pd
+from src.file_service import OUTPUT_DIR
 
 COLUMNS = ["RunID", "RunTimestamp", "ProjectID",
     "TotalRows", "AcceptedRows", "RejectedRows",
@@ -23,7 +24,7 @@ def generate_run_report(start_time, total_rows, accepted_rows, rejected_rows, fl
         "CaseCount": case_count,
         "HighCaseCount": high_severity_count
     }])
-    export_path = "./output/run_report.csv"
+    export_path = OUTPUT_DIR / "run_report.csv"
     if (len(open(export_path, "r").read()) == 0):
         report_df.to_csv(export_path, index=False, mode="w")
     else:

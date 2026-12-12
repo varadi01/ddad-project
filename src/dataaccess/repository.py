@@ -1,6 +1,6 @@
 import sqlite3
 import pandas
-from file_service import OUTPUT_DIR
+from src.file_service import OUTPUT_DIR
 
 db_path = OUTPUT_DIR / "project.sqlite"
 

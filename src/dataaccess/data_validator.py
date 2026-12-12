@@ -4,7 +4,7 @@ import pandas as pd
 
 from .bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper, DataFrameWrapper
 from .enumeration import WorkOrderCols, CrewsCols, SiteCols, CommonCols
-from file_service import OUTPUT_DIR
+from src.file_service import OUTPUT_DIR
 
 def filter_and_extract_invalid(wo_wrapper):
     recejcted_df = pd.DataFrame()
