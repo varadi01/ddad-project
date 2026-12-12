@@ -1,0 +1,62 @@
+CrewName,WorkDate,WorkOrderID,PlannedHours,CumulativeHours
+Alföld Contractor Kft.,2026-09-02,WO-2617,2.0,2.0
+Alföld Contractor Kft.,2026-09-03,WO-2643,3.0,5.0
+Alföld Contractor Kft.,2026-09-07,WO-2603,5.0,10.0
+Alföld Contractor Kft.,2026-09-11,WO-2642,4.0,14.0
+Alföld Contractor Kft.,2026-09-14,WO-2601,3.0,17.0
+Alföld Contractor Kft.,2026-09-21,WO-2640,2.5,19.5
+Alföld Contractor Kft.,2026-09-22,WO-2618,1.5,21.0
+Alföld Contractor Kft.,2026-09-29,WO-2609,4.0,25.0
+Alföld Contractor Kft.,2026-09-30,WO-2657,2.5,27.5
+Alföld Contractor Kft.,2026-10-07,WO-2614,4.0,31.5
+Alföld Contractor Kft.,2026-10-15,WO-2630,1.5,33.0
+Alföld Contractor Kft.,2026-10-20,WO-2610,4.5,37.5
+Alföld Contractor Kft.,2026-10-20,WO-2665,4.5,42.0
+Building Services,2026-09-03,WO-2651,2.5,2.5
+Building Services,2026-09-04,WO-2607,4.0,6.5
+Building Services,2026-09-07,WO-2647,5.0,11.5
+Building Services,2026-09-14,WO-2638,5.0,16.5
+Building Services,2026-09-17,WO-2632,2.5,19.0
+Building Services,2026-09-18,WO-2658,3.0,22.0
+Building Services,2026-09-23,WO-2615,2.0,24.0
+Building Services,2026-09-25,WO-2655,3.0,27.0
+Building Services,2026-09-28,WO-2604,3.0,30.0
+Building Services,2026-10-01,WO-2659,2.0,32.0
+Building Services,2026-10-02,WO-2608,5.0,37.0
+Building Services,2026-10-19,WO-2606,4.0,41.0
+Evening Crew,2026-10-06,WO-2631,3.5,3.5
+Evening Crew,2026-10-06,WO-2634,3.0,6.5
+Green Team A,2026-09-02,WO-2627,4.0,4.0
+Green Team A,2026-09-07,WO-2639,4.0,8.0
+Green Team A,2026-09-17,WO-2621,2.0,10.0
+Green Team A,2026-09-23,WO-2653,5.0,15.0
+Green Team A,2026-09-25,WO-2626,5.0,20.0
+Green Team A,2026-10-01,WO-2656,2.5,22.5
+Green Team A,2026-10-05,WO-2648,2.5,25.0
+Green Team A,2026-10-12,WO-2660,4.0,29.0
+Green Team A,2026-10-13,WO-2641,4.0,33.0
+Green Team A,2026-10-13,WO-2645,4.0,37.0
+Green Team A,2026-10-14,WO-2620,3.0,40.0
+Green Team A,2026-10-16,WO-2613,1.5,41.5
+Green Team A,2026-10-20,WO-2635,3.0,44.5
+Green Team B,2026-09-02,WO-2633,1.5,1.5
+Green Team B,2026-09-10,WO-2646,3.0,4.5
+Green Team B,2026-09-15,WO-2619,4.0,8.5
+Green Team B,2026-09-15,WO-2622,3.0,11.5
+Green Team B,2026-09-15,WO-2625,2.5,14.0
+Green Team B,2026-09-30,WO-2650,3.0,17.0
+Green Team B,2026-10-07,WO-2644,1.5,18.5
+Green Team B,2026-10-15,WO-2649,1.5,20.0
+Green Team B,2026-10-19,WO-2602,2.0,22.0
+Green Team B,2026-10-20,WO-2611,3.0,25.0
+Groundskeepers North,2026-09-08,WO-2612,4.0,4.0
+Groundskeepers North,2026-09-10,WO-2629,5.0,9.0
+Groundskeepers North,2026-09-16,WO-2624,3.0,12.0
+Groundskeepers North,2026-09-21,WO-2605,5.0,17.0
+Groundskeepers North,2026-09-22,WO-2654,4.0,21.0
+Groundskeepers North,2026-09-24,WO-2652,3.0,24.0
+Groundskeepers North,2026-09-30,WO-2623,2.0,26.0
+Groundskeepers North,2026-10-05,WO-2616,3.0,29.0
+Groundskeepers North,2026-10-12,WO-2636,2.0,31.0
+Groundskeepers North,2026-10-14,WO-2628,2.0,33.0
+Groundskeepers North,2026-10-19,WO-2637,2.5,35.5
