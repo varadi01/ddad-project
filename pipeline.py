@@ -8,6 +8,7 @@ from flow_caller import call_flow
 from file_service import FileService
 from datetime import datetime
 from run_report import generate_run_report
+from sql_reporter import sql_query_execution
 
 def main():
     start_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -38,10 +39,13 @@ def main():
     insert_classified_work_orders(classified_wo)
     evaluation = evaluate_dev_set()
     print(evaluation)
+    
     flag_count, case_count = assert_rules(classified_wo, crews, sites)
     
     severity_df = get_severity_data(session)
     high_severity_count = severity_df[severity_df["Severity"] == "High"]["Count"].values[0]
+    
+    sql_query_execution()
  
     if input("Continue with report generating? y : n \n") == "n":
         return 
