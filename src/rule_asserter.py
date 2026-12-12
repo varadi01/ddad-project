@@ -21,7 +21,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
     weather_data = get_weather_data(session)
     flags = []
     for i, row in workOrdersDf.iterrows():
-        try: #TODO remove once we get gemini results
+        try:
             related_crew = _get_related_crew(row, crews)
             related_site = _get_related_site(row, sites)
             related_weather = _get_related_weather(row, weather_data)
@@ -38,7 +38,6 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     flags_df = pd.DataFrame(flags)
     flag_count = len(flags_df)
-    flags_df.to_csv("./output/flags.csv") #todo plus column
     flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False)
 
     distinct_cases = np.unique(flags_df["RecordID"])
@@ -62,7 +61,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
                 "CrewName": _get_attr(related_crew, CrewsCols.NAME),
                 "WorkDate": _get_attr(related_wo, WorkOrderCols.DATE),
                 "PlannedHours": _get_attr(related_wo, WorkOrderCols.PLANNEDHOURS),
-                # "task_type": _get_attr(related_wo, WOExtra.TT) #TODO put back once we get gemini results
+                "task_type": _get_attr(related_wo, WorkOrderCols.TT)
             }
         )
 
@@ -92,12 +91,10 @@ def _get_orders_on_this_day(row, df):
 def _collect_flags(row, related_crew, related_site, related_weather, orders_on_day):
     flags = []
     _add_R1_flag(flags, row, related_weather)
-    # _add_R2_flag(flags, row, related_crew)#TODO put back once we get gemini results
-    #Now you can test it.
+    _add_R2_flag(flags, row, related_crew)
     _add_R3_flag(flags, row, related_site)
     _add_R4_flag(flags, row, related_crew, orders_on_day)
-    # _add_R5_flag(flags, row)#TODO put back once we get gemini results
-    #Now you can test it.
+    _add_R5_flag(flags, row)
     return flags
 
 

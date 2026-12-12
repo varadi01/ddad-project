@@ -4,12 +4,12 @@ import hashlib
 import time
 
 from typing import Literal
-from pathlib import Path
 from pydantic import BaseModel, ConfigDict, StrictBool, ValidationError
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types, errors
 from src.file_service import  OUTPUT_DIR
+from src.dataaccess.bo import WorkOrderWrapper
 
 import pandas as pd
 import httpx
@@ -259,7 +259,7 @@ def extract(wo: pd.DataFrame):
     print(f"Successful: {len(new_data) - failed_count}")
     print(f"Failed: {failed_count}")
 
-    return new_data
+    return WorkOrderWrapper(new_data)
 
 
 def evaluate_dev_set():
@@ -311,4 +311,4 @@ def evaluate_dev_set():
 
     export_data.to_csv(OUTPUT_DIR / "llm_dev_eval.csv", index=False)
 
-    return df
+    return WorkOrderWrapper(df)
