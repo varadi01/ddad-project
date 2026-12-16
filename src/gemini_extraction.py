@@ -226,7 +226,7 @@ def extract(wo: pd.DataFrame):
 
         if classification is None:
             records.append({
-                **rows,
+                "RecordID": record_id,
                 "task_type": None,
                 "work_at_height": None,
                 "hazard_mentioned": None,
@@ -235,7 +235,7 @@ def extract(wo: pd.DataFrame):
 
         else:
             records.append({
-                **rows,
+                "RecordID": record_id,
                 **classification.model_dump(),
                 "ExtractionStatus": "ok"
             })
@@ -263,7 +263,7 @@ def extract(wo: pd.DataFrame):
 
 
 def evaluate_dev_set():
-    dev_set = pd.read_csv("../data/llm_dev_set.csv")
+    dev_set = pd.read_csv("./data/llm_dev_set.csv")
     results = []
 
     for _, row in dev_set.iterrows():

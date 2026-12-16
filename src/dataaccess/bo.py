@@ -46,3 +46,8 @@ class WorkOrderWrapper(DataFrameWrapper):
     plannedhrs = property(lambda self: self.df[WorkOrderCols.PLANNEDHOURS.value])
     outdoor = property(lambda self: self.df[WorkOrderCols.OUTDOOR.value])
     reqtxt = property(lambda self: self.df[WorkOrderCols.REQTXT.value])
+    wah = property(lambda self: self.df[WorkOrderCols.WAH.value])   
+    hm = property(lambda self: self.df[WorkOrderCols.HM.value])  
+    tt = property(lambda self: self.df[WorkOrderCols.TT.value])  
+    
+    

@@ -1,7 +1,6 @@
 import sqlite3
 import pandas
 from src.file_service import OUTPUT_DIR
-
 db_path = OUTPUT_DIR / "project.sqlite"
 
 def _dict_factory(cursor, row):
@@ -101,10 +100,24 @@ def insert_classified_work_orders(session, df):
         insert_classified_work_order(session, tup)
 
 def insert_classified_work_order(session: tuple[sqlite3.Connection, sqlite3.Cursor],cwo_tuple):
-    WorkOrderID, SiteID, CrewID, WorkDate, PlannedHours, Outdoor, RequestText, _, _, work_at_height, hazard_mentioned, task_type = cwo_tuple
+    RecordID, task_type, work_at_height, hazard_mentioned, _, _, _ = cwo_tuple
     connect, cursor = session
-    sql = """INSERT INTO classified_work_orders(WorkOrderID,SiteID,CrewID,WorkDate,PlannedHours,Outdoor,RequestText,work_at_height, hazard_mentioned, task_type) VALUES(?,?,?,?,?,?,?,?,?,?)"""
-    cursor.execute(sql, (WorkOrderID,SiteID,CrewID,WorkDate,PlannedHours,Outdoor,RequestText,work_at_height, hazard_mentioned, task_type))
+    sql = """INSERT INTO classified_work_orders(RecordId,work_at_height, hazard_mentioned, task_type) VALUES(?,?,?,?)"""
+    cursor.execute(sql, (RecordID, work_at_height, hazard_mentioned, task_type))
+    connect.commit()
+    
+def insert_cases(session: tuple[sqlite3.Connection, sqlite3.Cursor], cases_df):
+    connect, cursor = session
+    for _, row in cases_df.iterrows():
+        sql = """INSERT INTO cases(CaseID,Severity,RiskScore,ReasonCodes,Status,SiteName,CrewName,WorkDate,PlannedHours,task_type) VALUES(?,?,?,?,?,?,?,?,?,?)"""
+        cursor.execute(sql, (row["CaseID"], row["Severity"], row["RiskScore"], row["ReasonCodes"], row["Status"], row["SiteName"], row["CrewName"], row["WorkDate"], row["PlannedHours"], row["task_type"]))
+    connect.commit()
+    
+def insert_flags(session: tuple[sqlite3.Connection, sqlite3.Cursor], flags_df):
+    connect, cursor = session
+    for _, row in flags_df.iterrows():
+        sql = """INSERT INTO flags(RecordID,RuleID,Severity,ReasonCode) VALUES(?,?,?,?)"""
+        cursor.execute(sql, (row["RecordID"], row["RuleID"], row["Severity"], row["ReasonCode"]))
     connect.commit()
 
 #---
@@ -126,6 +139,12 @@ def recreate_database(session: tuple[sqlite3.Connection, sqlite3.Cursor]):
     cursor.execute('''
                    DROP TABLE IF EXISTS classified_work_orders;
                    ''')
+    cursor.execute('''
+                    DROP TABLE IF EXISTS cases;
+                    ''')
+    cursor.execute('''
+                    DROP TABLE IF EXISTS flags;
+                    ''')
     cursor.execute("""
                     CREATE TABLE api_weather
                     (
@@ -174,17 +193,36 @@ def recreate_database(session: tuple[sqlite3.Connection, sqlite3.Cursor]):
     cursor.execute("""
                    CREATE TABLE classified_work_orders
                    (
-                       WorkOrderID  TEXT,
-                       SiteID       TEXT,
-                       CrewID       TEXT,
-                       WorkDate     DATE,
-                       PlannedHours REAL,
-                       Outdoor      BOOLEAN,
-                       RequestText  TEXT,
+                       RecordID  TEXT,
                        work_at_height BOOLEAN,
                        hazard_mentioned BOOLEAN,
                        task_type TEXT,
-                       PRIMARY KEY (WorkOrderID)
+                       PRIMARY KEY (RecordID)
                    )
                    """)
+    
+    cursor.execute("""
+                   CREATE TABLE cases
+                     (
+                          CaseID TEXT,
+                          Severity TEXT,
+                          RiskScore REAL,
+                          ReasonCodes TEXT,
+                          Status TEXT,
+                          SiteName TEXT,
+                          CrewName TEXT,
+                          WorkDate DATE,
+                          PlannedHours REAL,
+                          task_type TEXT
+                     )
+                     """)
+    cursor.execute("""
+                   CREATE TABLE flags
+                     (
+                          RecordID TEXT,
+                          RuleID TEXT,
+                          Severity TEXT,
+                          ReasonCode TEXT
+                     )
+                     """)
     connect.commit()

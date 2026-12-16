@@ -3,7 +3,7 @@ from pandas import DataFrame
 from src.dataaccess.bo import CrewsWrapper, SiteWrapper
 from src.dataaccess.enumeration import WorkOrderCols, WeatherCols, CrewsCols, SiteCols
 import numpy as np
-from src.dataaccess.repository import get_sqlite_session, get_weather_data
+from src.dataaccess.repository import get_sqlite_session, get_weather_data, insert_cases, insert_flags
 from src.file_service import OUTPUT_DIR
 
 def _get_attr(df_like, attr):
@@ -39,6 +39,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
     flags_df = pd.DataFrame(flags)
     flag_count = len(flags_df)
     flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False)
+    insert_flags(session, flags_df)
 
     distinct_cases = np.unique(flags_df["RecordID"])
 
@@ -67,6 +68,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     cases_df = pd.DataFrame(cases)
     cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False)
+    insert_cases(session, cases_df)
     case_count = len(cases_df)
 
     return case_count, flag_count

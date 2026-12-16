@@ -37,11 +37,14 @@ def run():
     accepted_rows = len(word_orders.df)
 
     classified_wo = extract(word_orders.df)
+    print(classified_wo.df)
     insert_classified_work_orders(session, classified_wo)
     evaluation = evaluate_dev_set()
     print(evaluation)
 
-    flag_count, case_count = assert_rules(classified_wo, crews, sites)
+    working_df = pd.merge(word_orders.df, classified_wo.df, how="inner")
+    flag_count, case_count = assert_rules(working_df, crews, sites)
+    
 
     #TODO its a csv currently, but would be cute if we mapped it
     # severity_df = get_severity_data(session)
