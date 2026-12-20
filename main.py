@@ -1,37 +1,36 @@
 import argparse
 from pathlib import Path
 
-from src import pipeline, flow_caller
+from src import pipeline, run_report, review_importer
 
 
 def main():
     parser = argparse.ArgumentParser()
 
-    parser.add_argument(
+    commands = parser.add_mutually_exclusive_group(required=True)
+    commands.add_argument(
         "--scope",
-        required=True,
-        choices=["team", "solo",],
+        choices=["team", "solo", ],
     )
-
-    commands = parser.add_mutually_exclusive_group(required=False)
     commands.add_argument(
         "--send-report",
     )
     commands.add_argument(
         "--import-reviews",
         type=Path,
-        metavar="FILE",
     )
-    #todo scopes
 
     args = parser.parse_args()
 
-    # if args.import_reviews:
-    #     import_reviews(args.scope, args.import_reviews)
-    if args.send_report:
-        flow_caller.call_flow()
+    if args.import_reviews:
+        print("Importing reviews..")
+        review_importer.import_reviews(args.import_reviews)
+    elif args.send_report:
+        print("Sending run-report..")
+        run_report.call_flow()
     else:
-        pipeline.run()
+        print("Running Pipeline..")
+        pipeline.run(args.scope)
 
 
 if __name__ == "__main__":
