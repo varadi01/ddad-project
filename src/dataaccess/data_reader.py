@@ -3,9 +3,9 @@ from src.dataaccess.enumeration import WorkOrderCols
 from src.dataaccess.bo import WorkOrderWrapper, CrewsWrapper, SiteWrapper
 from src.file_service import DATA_DIR
 
-def get_data_from_csv() -> tuple[WorkOrderWrapper, CrewsWrapper, SiteWrapper]:
+def get_data_from_csv(scope = "team") -> tuple[WorkOrderWrapper, CrewsWrapper, SiteWrapper]:
     try:
-        wo_csv = pandas.read_csv(DATA_DIR / "work_orders_team.csv")
+        wo_csv = pandas.read_csv((DATA_DIR / "work_orders_").__str__() + scope + ".csv")
         wo_csv[WorkOrderCols.PLANNEDHOURS.value] = wo_csv[WorkOrderCols.PLANNEDHOURS.value].str.replace(',', '.').astype(float)
         c_csv = pandas.read_csv(DATA_DIR / "crews.csv")
         s_csv = pandas.read_csv(DATA_DIR / "sites.csv")

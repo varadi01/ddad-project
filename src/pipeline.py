@@ -11,13 +11,13 @@ from datetime import datetime
 from src.run_report import generate_run_report
 from src.sql_reporter import sql_query_execution
 
-def run():
+def run(scope):
     start_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     FileService()
     session = get_sqlite_session()
     recreate_database(session)
 
-    word_orders, crews, sites = get_data_from_csv()
+    word_orders, crews, sites = get_data_from_csv(scope)
     total_rows = len(word_orders.df)
     insert_crews(session, crews)
     insert_sites(session, sites)
