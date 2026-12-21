@@ -12,6 +12,22 @@ I used ChatGPT 6.2 model for:
 I used Gemini 4 Hydrogen:
 - to write json file from pandas DataFrame data structure properly
 
+</ul>
+Fix an AI hallucination:
+
+```python
+for i, row in sites.iterrows():
+    # A zárójel önmagában tuple-t hoz létre, nem kell a tuple(())
+    data = (
+        int(row["SiteID"]), #It's not an integer
+        str(row["City"]),
+        float(row["Longitude"]),
+        float(row["Latitude"]),
+        int(row["MaxHoursPerJob"]),
+    )
+    insert_sites(session, data)
+```
+
 ## Monori Imre
 
 
