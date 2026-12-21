@@ -1,7 +1,6 @@
 import string
 import random
 import os
-import pandas
 import pandas as pd
 from src.file_service import OUTPUT_DIR
 import json
@@ -57,7 +56,7 @@ def call_flow():
     if not os.path.exists(export_path):
         raise FileNotFoundError("No previous run report found to send")
 
-    df = pandas.read_json(export_path)
+    df = pd.read_json(export_path)
     last_row = df.iloc[-1]
     json_payload = last_row.to_json()
 

@@ -8,6 +8,7 @@ I used ChatGPT 6.2 model for:
     <li>Writing better System Instruction</li>
     <li>Gemini response caching</li>
     <li>Exception handling</li>
+    <li>Collecting libraries for requirements.txt</li>
 </ul>
 I used Gemini 4 Hydrogen:
 - to write json file from pandas DataFrame data structure properly
