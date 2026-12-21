@@ -34,5 +34,4 @@ jobs:
 
       - name: Tesztek futtatása
         run: |
-            cd tests
-            python rule_asserter_tests.py
+            python -m pytest tests/rule_asserter_tests.py
