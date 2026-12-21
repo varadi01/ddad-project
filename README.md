@@ -3,7 +3,7 @@
 ### Software structure
 ```text
 data/*.csv ──► Python pipeline ──────────────► SQLite database ──► SQL reports
-                 │                              (output/project.sqlite)   (output/sql/Qn.csv)
+                 │  validation                (output/project.sqlite)   (output/sql/Qn.csv)
                  │  public API (context data)
                  │  Gemini (JSON extraction from free text)
                  │  review rules → flags → cases
