@@ -1,0 +1,24 @@
+{
+    "J5WSCO8DF3V2": {
+        "RunTimestamp": "2026-12-21 09:42:10",
+        "ProjectID": "P02",
+        "Scope": "Team",
+        "TotalRows": 66,
+        "AcceptedRows": 61,
+        "RejectedRows": 5,
+        "FlagCount": 18,
+        "CaseCount": 21,
+        "HighCaseCount": 10
+    },
+    "54VIT59AI5L2": {
+        "RunTimestamp": "2026-12-21 09:42:37",
+        "ProjectID": "P02",
+        "Scope": "Team",
+        "TotalRows": 66,
+        "AcceptedRows": 61,
+        "RejectedRows": 5,
+        "FlagCount": 18,
+        "CaseCount": 21,
+        "HighCaseCount": 10
+    }
+}

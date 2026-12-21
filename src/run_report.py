@@ -2,6 +2,8 @@ import string
 import random
 import pandas as pd
 from src.file_service import OUTPUT_DIR
+import json
+import os
 
 COLUMNS = ["RunID", "RunTimestamp", "ProjectID",
     "TotalRows", "AcceptedRows", "RejectedRows",
@@ -24,10 +26,20 @@ def generate_run_report(start_time, total_rows, accepted_rows, flag_count, case_
         "CaseCount": case_count,
         "HighCaseCount": high_severity_count,
     }])
-    export_path = OUTPUT_DIR / "run_report.csv"
-    if (len(open(export_path, "r").read()) == 0):
-        report_df.to_csv(export_path, index=False, mode="w")
+    export_path = OUTPUT_DIR / "run_report.json"
+    
+    if os.path.exists(export_path) and os.path.getsize(export_path) > 0:
+        with open(export_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
     else:
-        report_df.to_csv(export_path, mode="a", index=False, header=False)
+        data = {}
+    
+    new_entries = report_df.set_index("RunID").to_dict(orient="index")
+    data.update(new_entries)
+    
+    with open(export_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4, default=str)
+    
+        
     
     
