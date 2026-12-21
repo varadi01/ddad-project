@@ -43,7 +43,7 @@ def generate_run_report(scope, start_time, total_rows, accepted_rows, rejected_r
     else:
         data = {}
     
-    new_entries = report_df.set_index("RunID").to_dict(orient="index")
+    new_entries = report_df.set_index("run_id").to_dict(orient="index")
     data.update(new_entries)
     
     with open(export_path, "w", encoding="utf-8") as f:

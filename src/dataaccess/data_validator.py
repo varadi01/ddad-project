@@ -1,4 +1,4 @@
-import numpy
+import math
 import pandas
 import pandas as pd
 
@@ -107,14 +107,22 @@ def flag_invalid_site(site: SiteWrapper):
         if failed:
             site.df.loc[index, CommonCols.RR.value] = "INVALID_VALUE"
 
-def is_real(num, lowerb = None, upperb = None):
-    try:
-        numb = float(num)
-        res = numpy.isreal(numb)
-    except ValueError:
+
+def is_real(num, lowerb=None, upperb=None):
+    if isinstance(num, bool) or num is None:
         return False
 
-    if lowerb is not None and upperb is not None:
-        return lowerb <= numb <= upperb
+    try:
+        numb = float(num)
+    except (ValueError, TypeError):
+        return False
 
-    return res
+    if not math.isfinite(numb):
+        return False
+
+    if lowerb is not None and numb < lowerb:
+        return False
+    if upperb is not None and numb > upperb:
+        return False
+
+    return True

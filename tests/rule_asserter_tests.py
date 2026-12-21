@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 from src import rule_asserter as mod
-from pandas.testing import assert_frame_equal
+from pandas.testinpythg import assert_frame_equal
 
 class DummyAttr(Enum):
     VAL = "VAL"

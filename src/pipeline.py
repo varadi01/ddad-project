@@ -27,8 +27,12 @@ def run(scope):
 
     get_and_save_weather()
 
+    print("Összes sor szűrés előtt:", len(word_orders.df))
     flag_invalid(word_orders, crews, sites)
+    print("Megjelölt WO sorok:", (word_orders.rejres != "").sum())
     filter_and_extract_invalid(word_orders)
+    print("WO sorok szűrés után:", len(word_orders.df))
+    print(word_orders.df[word_orders.df["PlannedHours"].astype(str).str.contains(",", na=False)])
     insert_work_orders(session, word_orders)
 
     if input("Continue with gemini calls? y : n \n") == "n":
@@ -50,7 +54,8 @@ def run(scope):
     #TODO its a csv currently, but would be cute if we mapped it 
     #Why? Beni
     # severity_df = get_severity_data(session)
-    # high_severity_count = severity_df[severity_df["Severity"] == "High"]["Count"].values[0]
+    # high_rows = severity_df[severity_df["Severity"] == "High"]["Count"].values[0]
+    #high_severity_count = int(high_rows) if int(high_rows) != 0 else 0
     high_severity_count = 10 #What??? 
 
     sql_query_execution()
