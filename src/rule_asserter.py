@@ -27,8 +27,8 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
             related_weather = _get_related_weather(row, weather_data)
             orders_on_day = _get_orders_on_this_day(row, workOrdersDf)
             flags.extend(_collect_flags(row, related_crew, related_site, related_weather, orders_on_day))
-        except Exception:
-            print(f"Failed row {row}")
+        except Exception as e:
+            print("Failed {row}")
 
     _sort_flags(flags)
 
@@ -71,7 +71,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
     insert_cases(session, cases_df)
     case_count = len(cases_df)
 
-    return case_count, flag_count
+    return flag_count, case_count
 
 def _get_related_crew(wo, crews):
     return crews.df[crews.id == wo[WorkOrderCols.CREWID.value]]
@@ -128,7 +128,7 @@ def _add_R2_flag(flags, row, related_crew):
 
 
 def _add_R3_flag(flags, row, related_site):
-    if _get_attr(row, WorkOrderCols.PLANNEDHOURS) > _get_attr(related_site, SiteCols.MAXHRSPERJOB):
+    if float(_get_attr(row, WorkOrderCols.PLANNEDHOURS)) > float(_get_attr(related_site, SiteCols.MAXHRSPERJOB)):
         flag = {
             "RecordID": _get_attr(row, WorkOrderCols.ID),
             "RuleID": "R3",
@@ -140,7 +140,7 @@ def _add_R3_flag(flags, row, related_site):
 
 
 def _add_R4_flag(flags, row, related_crew, orders_on_day):
-    planned_hrs_sum = np.sum(orders_on_day[WorkOrderCols.PLANNEDHOURS.value])
+    planned_hrs_sum = np.sum(pd.to_numeric(orders_on_day[WorkOrderCols.PLANNEDHOURS.value]))
     if planned_hrs_sum > _get_attr(related_crew, CrewsCols.DAILYCAPHRS):
         flag = {
             "RecordID": _get_attr(row, WorkOrderCols.ID),
@@ -154,7 +154,7 @@ def _add_R4_flag(flags, row, related_crew, orders_on_day):
 
 def _add_R5_flag(flags, row):
     if (_get_attr(row, WorkOrderCols.OUTDOOR) in ('TRUE', True)
-            and _get_attr(row, WorkOrderCols.PLANNEDHOURS) >= 4
+            and float(_get_attr(row, WorkOrderCols.PLANNEDHOURS)) >= 4
             and _get_attr(row, WorkOrderCols.HM) in ('TRUE', True)):
         flag = {
             "RecordID": _get_attr(row, WorkOrderCols.ID),

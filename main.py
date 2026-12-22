@@ -14,6 +14,7 @@ def main():
     )
     parser.add_argument(
         "--send-report",
+        action="store_true",
     )
     parser.add_argument(
         "--import-reviews",

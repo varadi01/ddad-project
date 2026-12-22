@@ -5,7 +5,18 @@ import pandas as pd
 from src.file_service import OUTPUT_DIR
 import json
 import os
-#import requests
+import smtplib
+from email.message import EmailMessage
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
+SENDER_EMAIL = os.getenv("EMAIL")
+SENDER_PASSWORD = os.getenv("PASSWORD")
+RECEIVER_EMAIL = "monorimi14@mailbox.unideb.hu"
 
 COLUMNS = [
     "run_id",
@@ -56,11 +67,30 @@ def call_flow():
     if not os.path.exists(export_path):
         raise FileNotFoundError("No previous run report found to send")
 
-    df = pd.read_json(export_path)
+    df = pd.read_json(export_path, orient="index").reset_index(names="run_id")
     last_row = df.iloc[-1]
-    json_payload = last_row.to_json()
+    print(last_row)
+    json_payload = last_row.to_json(date_format="iso", force_ascii=False).encode("utf-8")
 
-    #TODO url
-    #res = requests.post(url="", json=json_payload)
+    msg = EmailMessage()
+    msg["Subject"] = "JSON adat feldolgozásra"
+    msg["From"] = SENDER_EMAIL
+    msg["To"] = RECEIVER_EMAIL
+    msg.set_content("Működj geci")
 
-    #print(json_payload)
+    # 3. JSON csatolása
+    msg.add_attachment(
+        json_payload,
+        maintype="application",
+        subtype="json",
+        filename="run_report.json"
+    )
+    
+    with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+        server.ehlo()
+        server.starttls()
+        server.ehlo()
+        server.login(SENDER_EMAIL, SENDER_PASSWORD)
+        server.send_message(msg)
+
+    print("Email sikeresen elküldve!")

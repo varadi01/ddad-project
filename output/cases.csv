@@ -1,19 +1,16 @@
 CaseID,Severity,RiskScore,ReasonCodes,Status,SiteName,CrewName,WorkDate,PlannedHours,task_type
-WO-2602,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Main Campus Quad,Green Team B,2026-10-19,2.0,tree_work
-WO-2603,Medium,0.6,OVER_SITE_LIMIT,New,Medical Campus Courtyard,Alföld Contractor Kft.,2026-09-07,5.0,mowing
-WO-2605,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Botanical Garden,Groundskeepers North,2026-09-21,5.0,tree_work
-WO-2608,Medium,0.6,LONG_HAZARDOUS_JOB,New,Hajdúböszörmény Field Station,Building Services,2026-10-02,5.0,painting
+WO-2602,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Main Campus Quad,Green Team B,2026-10-19,2,tree_work
+WO-2603,Medium,0.6,OVER_SITE_LIMIT,New,Medical Campus Courtyard,Alföld Contractor Kft.,2026-09-07,5,mowing
+WO-2605,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Botanical Garden,Groundskeepers North,2026-09-21,5,tree_work
+WO-2608,Medium,0.6,LONG_HAZARDOUS_JOB,New,Hajdúböszörmény Field Station,Building Services,2026-10-02,5,painting
 WO-2610,Medium,0.6,OVER_SITE_LIMIT,New,Medical Campus Courtyard,Alföld Contractor Kft.,2026-10-20,4.5,tree_work
-WO-2611,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Library Roof Terrace,Green Team B,2026-10-20,3.0,gutter_cleaning
-WO-2612,Medium,0.6,LONG_HAZARDOUS_JOB,New,Nyíregyháza Training Centre,Groundskeepers North,2026-09-08,4.0,other
-WO-2619,High,0.9,HEIGHT_WITHOUT_CERTIFICATE;CREW_OVERBOOKED,New,Medical Campus Courtyard,Green Team B,2026-09-15,4.0,tree_work
-WO-2622,High,0.9,CREW_OVERBOOKED,New,Medical Campus Courtyard,Green Team B,2026-09-15,3.0,gutter_cleaning
+WO-2611,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Library Roof Terrace,Green Team B,2026-10-20,3,gutter_cleaning
+WO-2612,Medium,0.6,LONG_HAZARDOUS_JOB,New,Nyíregyháza Training Centre,Groundskeepers North,2026-09-08,4,other
+WO-2619,High,0.9,HEIGHT_WITHOUT_CERTIFICATE;CREW_OVERBOOKED,New,Medical Campus Courtyard,Green Team B,2026-09-15,4,tree_work
+WO-2622,High,0.9,CREW_OVERBOOKED,New,Medical Campus Courtyard,Green Team B,2026-09-15,3,gutter_cleaning
 WO-2625,High,0.9,CREW_OVERBOOKED,New,Kismacs Agricultural Test Farm,Green Team B,2026-09-15,2.5,other
-WO-2626,Medium,0.6,OVER_SITE_LIMIT,New,Library Roof Terrace,Green Team A,2026-09-25,5.0,mowing
+WO-2626,Medium,0.6,OVER_SITE_LIMIT,New,Library Roof Terrace,Green Team A,2026-09-25,5,mowing
 WO-2631,High,0.9,HEIGHT_WITHOUT_CERTIFICATE;CREW_OVERBOOKED,New,Hajdúböszörmény Field Station,Evening Crew,2026-10-06,3.5,gutter_cleaning
-WO-2634,High,0.9,CREW_OVERBOOKED,New,Hajdúböszörmény Field Station,Evening Crew,2026-10-06,3.0,leaf_clearing
-WO-2636,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Library Roof Terrace,Groundskeepers North,2026-10-12,2.0,tree_work
+WO-2634,High,0.9,CREW_OVERBOOKED,New,Hajdúböszörmény Field Station,Evening Crew,2026-10-06,3,leaf_clearing
+WO-2636,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Library Roof Terrace,Groundskeepers North,2026-10-12,2,tree_work
 WO-2637,High,0.9,HEIGHT_WITHOUT_CERTIFICATE,New,Kismacs Agricultural Test Farm,Groundskeepers North,2026-10-19,2.5,gutter_cleaning
-WO-2641,Medium,0.6,LONG_HAZARDOUS_JOB,New,Kismacs Agricultural Test Farm,Green Team A,2026-10-13,4.0,painting
-WO-2647,Medium,0.6,LONG_HAZARDOUS_JOB,New,Hajdúböszörmény Field Station,Building Services,2026-09-07,5.0,painting
-WO-2665,Medium,0.6,OVER_SITE_LIMIT;LONG_HAZARDOUS_JOB,New,Medical Campus Courtyard,Alföld Contractor Kft.,2026-10-20,4.5,gutter_cleaning

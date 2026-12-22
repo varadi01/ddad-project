@@ -48,7 +48,7 @@ def run(scope):
     print(evaluation)
 
     working_df = pd.merge(word_orders.df, classified_wo.df, how="inner")
-    flag_count, case_count = assert_rules(working_df, crews, sites)
+    _, case_count = assert_rules(working_df, crews, sites)
     
 
     #TODO its a csv currently, but would be cute if we mapped it 

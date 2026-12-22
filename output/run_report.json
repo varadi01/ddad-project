@@ -1,26 +1,4 @@
 {
-    "J5WSCO8DF3V2": {
-        "RunTimestamp": "2026-12-21 09:42:10",
-        "ProjectID": "P02",
-        "Scope": "Team",
-        "TotalRows": 66,
-        "AcceptedRows": 61,
-        "RejectedRows": 5,
-        "FlagCount": 18,
-        "CaseCount": 21,
-        "HighCaseCount": 10
-    },
-    "54VIT59AI5L2": {
-        "RunTimestamp": "2026-12-21 09:42:37",
-        "ProjectID": "P02",
-        "Scope": "Team",
-        "TotalRows": 66,
-        "AcceptedRows": 61,
-        "RejectedRows": 5,
-        "FlagCount": 18,
-        "CaseCount": 21,
-        "HighCaseCount": 10
-    },
     "73HCRAXMW928": {
         "project_id": "P02",
         "scope": "team",
@@ -39,6 +17,176 @@
         "accepted_count": 61,
         "rejected_count": 5,
         "case_count": 21,
+        "high_case_count": 10
+    },
+    "SLBH7UGHLJN3": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 11:42:57",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 0,
+        "high_case_count": 10
+    },
+    "DWEO2CX31OW5": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 11:53:00",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "5RNWXC82MI65": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:05:08",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "2190D1WEDJGN": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:22:58",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "6VAT7BUV3W8N": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:26:30",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "2JD2O6LKKIEG": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:30:16",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "1BIJBCIO2D9V": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:32:36",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "PLGFT7MNQKQG": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:34:44",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "P382TOZ938GC": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:35:42",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "1V2SG1JWY50L": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:36:09",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "FKI2GUAUL35L": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:36:32",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "VU3W33LHP4YJ": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:37:23",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "IMJDR1YD7C6M": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:39:38",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "WZ1KER35VSXY": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:40:40",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "O4MOU48ZUDG9": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 12:41:18",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "WE0518XPZNSW": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 13:50:05",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
+        "high_case_count": 10
+    },
+    "DIQRQMC76HEU": {
+        "project_id": "P02",
+        "scope": "team",
+        "generated_at": "2026-12-22 13:54:19",
+        "record_count": 66,
+        "accepted_count": 60,
+        "rejected_count": 6,
+        "case_count": 15,
         "high_case_count": 10
     }
 }
