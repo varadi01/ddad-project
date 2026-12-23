@@ -30,7 +30,13 @@ for i, row in sites.iterrows():
 ```
 
 ## Monori Imre
-
+I used Gemini 4 Hydrogen:
+ - Writing some Power Apps formulas (`OnSelect` and `OnDisplay` / `DisplayMode` logic):
+   Checked & corrected: Fixed an incorrect `.Value` reference in the generated Power Fx formula to match the actual SharePoint column/control type, and tested the behavior directly in Power Apps.
+ - Configuring the properties and settings of individual Power Automate actions
+   Checked: Verified each step's inputs, file paths, and trigger/filter conditions with test runs.
+ - Extending and refining the HTML template code for the F3 Power Automate flow:
+   Checked & corrected: Verified the dynamic SharePoint field placeholders and formatting in the rendered PDF output, and adjusted minor layout details as needed.
 
 ## Váradi Máté
 I used Gemini 4 Hydrogen:
