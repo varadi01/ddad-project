@@ -40,7 +40,15 @@ We evaluated on llm_dev_set.csv file. The results are following:
 
 ### F3 flow
 
-TODO
+This Power Automate flow automates report generation and notification whenever a SharePoint list item is updated to Resolved:
+1. Trigger: Runs on item modification in the SharePoint list (filtered to proceed only when the status is `Resolved`).
+2. Compose: Builds the document content (HTML) from the resolved item's fields.
+3. Create file (OneDrive): Saves the temporary file to OneDrive.
+4. Delay: Waits briefly to ensure the file is fully processed.
+5. Convert file (OneDrive): Converts the temporary file into the target format (PDF).
+6. Send an email (V2): Emails the converted report as an attachment via Outlook.
+7. Create file 1 (OneDrive): Archives the final converted file in OneDrive.
+8. Delete file (OneDrive): Removes the temporary html file to keep OneDrive clean.
 
 ### Two ectensions
 <ol>
