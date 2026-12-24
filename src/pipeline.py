@@ -51,12 +51,9 @@ def run(scope):
     _, case_count = assert_rules(working_df, crews, sites)
     
 
-    #TODO its a csv currently, but would be cute if we mapped it 
-    #Why? Beni
-    # severity_df = get_severity_data(session)
-    # high_rows = severity_df[severity_df["Severity"] == "High"]["Count"].values[0]
-    #high_severity_count = int(high_rows) if int(high_rows) != 0 else 0
-    high_severity_count = 10 #What??? 
+    severity_df = get_severity_data(session)
+    high_rows = severity_df[severity_df["Severity"] == "High"]["Count"].values[0]
+    high_severity_count = int(high_rows) if int(high_rows) != 0 else 0
 
     sql_query_execution()
 
@@ -64,7 +61,3 @@ def run(scope):
         return
     generate_run_report(scope, start_time, total_rows, accepted_rows, rejected_rows, case_count, high_severity_count)
 
-
-    
-if __name__ == "__main__":
-    run()

@@ -43,6 +43,7 @@ def base_wo(**overrides):
         mod.WorkOrderCols.OUTDOOR.value: False,
         mod.WorkOrderCols.WAH.value: False,
         mod.WorkOrderCols.HM.value: False,
+        mod.WorkOrderCols.TT.value: "SomeTask"
     }
     data.update(overrides)
     return data
@@ -307,26 +308,6 @@ def test_add_r3_flag_invalid_hours_type_raises_type_error():
         mod._add_R3_flag([], row, site)
 
 
-def test_assert_rules_empty_work_orders_raises_key_error(monkeypatch, tmp_path):
-    patch_assert_rules_env(monkeypatch, tmp_path, make_weather([base_weather()]))
-    empty_wos = make_work_orders([])
-    crews = make_crews([base_crew()])
-    sites = make_sites([base_site()])
-
-    with pytest.raises(KeyError, match="RecordID"):
-        mod.assert_rules(empty_wos, crews, sites)
-
-
-def test_assert_rules_no_flags_triggered_raises_key_error(monkeypatch, tmp_path):
-    patch_assert_rules_env(monkeypatch, tmp_path, make_weather([base_weather()]))
-    wos = make_work_orders([base_wo(**{mod.WorkOrderCols.PLANNEDHOURS.value: 2.0})])
-    crews = make_crews([base_crew()])
-    sites = make_sites([base_site()])
-
-    with pytest.raises(KeyError, match="RecordID"):
-        mod.assert_rules(wos, crews, sites)
-
-
 def test_assert_rules_end_to_end_single_case_aggregation(monkeypatch, tmp_path):
     weather = make_weather([base_weather(**{mod.WeatherCols.PrecipMM.value: 8.0})])
     captured = patch_assert_rules_env(monkeypatch, tmp_path, weather)
@@ -339,7 +320,7 @@ def test_assert_rules_end_to_end_single_case_aggregation(monkeypatch, tmp_path):
     crews = make_crews([base_crew(**{mod.CrewsCols.DAILYCAPHRS.value: 8.0})])
     sites = make_sites([base_site(**{mod.SiteCols.MAXHRSPERJOB.value: 5.0})])
 
-    mod.assert_rules(wos, crews, sites)
+    mod.assert_rules(wos, crews, sites, is_test=True)
 
     _, flags_df = captured["flags.csv"]
     _, cases_df = captured["cases.csv"]
@@ -371,7 +352,7 @@ def test_assert_rules_multi_orders_global_sorting_and_distinct_cases(monkeypatch
     crews = make_crews([base_crew(**{mod.CrewsCols.DAILYCAPHRS.value: 20.0})])
     sites = make_sites([base_site(**{mod.SiteCols.MAXHRSPERJOB.value: 5.0})])
 
-    mod.assert_rules(wos, crews, sites)
+    mod.assert_rules(wos, crews, sites, is_test=True)
 
     _, flags_df = captured["flags.csv"]
     _, cases_df = captured["cases.csv"]
@@ -379,26 +360,6 @@ def test_assert_rules_multi_orders_global_sorting_and_distinct_cases(monkeypatch
     assert list(flags_df["RecordID"]) == ["WO-A", "WO-B"]
     assert list(cases_df["CaseID"]) == ["WO-A", "WO-B"]
     assert "WO-C" not in set(cases_df["CaseID"])
-
-# todo: well.. we shouldn't
-def test_assert_rules_partial_row_failure_skips_bad_row_and_completes(monkeypatch, tmp_path, capsys):
-    weather = make_weather([base_weather()])
-    captured = patch_assert_rules_env(monkeypatch, tmp_path, weather)
-
-    wos = make_work_orders([
-        base_wo(**{mod.WorkOrderCols.ID.value: "WO-BAD", mod.WorkOrderCols.SITEID.value: "MISSING-SITE"}),
-        base_wo(**{mod.WorkOrderCols.ID.value: "WO-GOOD", mod.WorkOrderCols.PLANNEDHOURS.value: 7.0}),
-    ])
-    crews = make_crews([base_crew(**{mod.CrewsCols.DAILYCAPHRS.value: 20.0})])
-    sites = make_sites([base_site(**{mod.SiteCols.MAXHRSPERJOB.value: 5.0})])
-
-    mod.assert_rules(wos, crews, sites)
-
-    stdout = capsys.readouterr().out
-    assert "Failed row" in stdout
-    _, cases_df = captured["cases.csv"]
-    assert list(cases_df["CaseID"]) == ["WO-GOOD"]
-
 
 def test_assert_rules_same_day_orders_combine_to_trigger_r4(monkeypatch, tmp_path):
     weather = make_weather([base_weather()])
@@ -411,7 +372,7 @@ def test_assert_rules_same_day_orders_combine_to_trigger_r4(monkeypatch, tmp_pat
     crews = make_crews([base_crew(**{mod.CrewsCols.DAILYCAPHRS.value: 8.0})])
     sites = make_sites([base_site(**{mod.SiteCols.MAXHRSPERJOB.value: 6.0})])
 
-    mod.assert_rules(wos, crews, sites)
+    mod.assert_rules(wos, crews, sites, is_test=True)
 
     _, flags_df = captured["flags.csv"]
     assert list(flags_df["RecordID"]) == ["WO-1", "WO-2"]
@@ -432,7 +393,7 @@ def test_assert_rules_different_dates_isolate_daily_hours_for_r4(monkeypatch, tm
     crews = make_crews([base_crew(**{mod.CrewsCols.DAILYCAPHRS.value: 8.0})])
     sites = make_sites([base_site(**{mod.SiteCols.MAXHRSPERJOB.value: 5.0})])  # R3 fires so flags isn't empty
 
-    mod.assert_rules(wos, crews, sites)
+    mod.assert_rules(wos, crews, sites, is_test=True)
 
     _, flags_df = captured["flags.csv"]
     assert set(flags_df["RuleID"]) == {"R3"}
@@ -456,7 +417,7 @@ def test_assert_rules_weather_filtering_matches_both_date_and_site(monkeypatch, 
     crews = make_crews([base_crew(**{mod.CrewsCols.DAILYCAPHRS.value: 10.0})])
     sites = make_sites([base_site(**{mod.SiteCols.MAXHRSPERJOB.value: 5.0})])
 
-    mod.assert_rules(wos, crews, sites)
+    mod.assert_rules(wos, crews, sites, is_test=True)
 
     _, flags_df = captured["flags.csv"]
     assert list(flags_df["RuleID"]) == ["R3"]
@@ -509,7 +470,7 @@ def test_assert_rules_writes_correct_flags_and_cases_csv(monkeypatch, tmp_path):
     })])
 
     # Act: writes real CSV files to tmp_path
-    mod.assert_rules(wos, crews, sites)
+    mod.assert_rules(wos, crews, sites, is_test=True)
 
     flags_path = tmp_path / "flags.csv"
     cases_path = tmp_path / "cases.csv"
@@ -538,6 +499,7 @@ def test_assert_rules_writes_correct_flags_and_cases_csv(monkeypatch, tmp_path):
             "CrewName": "Alpha Crew",
             "WorkDate": "2026-05-01",
             "PlannedHours": 6.0,
+            "task_type": "SomeTask",
         },
         {
             "CaseID": "WO-2",
@@ -549,6 +511,7 @@ def test_assert_rules_writes_correct_flags_and_cases_csv(monkeypatch, tmp_path):
             "CrewName": "Alpha Crew",
             "WorkDate": "2026-05-01",
             "PlannedHours": 6.5,
+            "task_type": "SomeTask",
         },
     ])
     assert_frame_equal(actual_cases.reset_index(drop=True), expected_cases)

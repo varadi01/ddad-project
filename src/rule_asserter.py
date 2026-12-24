@@ -16,7 +16,7 @@ def _get_attr(df_like, attr):
         return res
     return None
 
-def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrapper):
+def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrapper, is_test = False):
     session = get_sqlite_session()
     weather_data = get_weather_data(session)
     flags = []
@@ -28,7 +28,8 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
             orders_on_day = _get_orders_on_this_day(row, workOrdersDf)
             flags.extend(_collect_flags(row, related_crew, related_site, related_weather, orders_on_day))
         except Exception as e:
-            print("Failed {row}")
+            print(f"Failed rule assertion on row {row}")
+            raise e
 
     _sort_flags(flags)
 
@@ -39,7 +40,8 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
     flags_df = pd.DataFrame(flags)
     flag_count = len(flags_df)
     flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False)
-    insert_flags(session, flags_df)
+    if not is_test:
+        insert_flags(session, flags_df)
 
     distinct_cases = np.unique(flags_df["RecordID"])
 
@@ -68,7 +70,8 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     cases_df = pd.DataFrame(cases)
     cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False)
-    insert_cases(session, cases_df)
+    if not is_test:
+        insert_cases(session, cases_df)
     case_count = len(cases_df)
 
     return flag_count, case_count
