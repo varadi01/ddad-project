@@ -40,4 +40,5 @@ I used Gemini 4 Hydrogen:
 
 ## Váradi Máté
 I used Gemini 4 Hydrogen:
- - To generate unit tests for the rule_asserter module
+ - To generate unit tests for the rule_asserter module (much of which needed to be remedied): This included actually good and valuable tests, and some which aimed to enforce antipatterns and unacceptable behavior.
+ 

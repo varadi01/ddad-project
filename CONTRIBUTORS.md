@@ -14,8 +14,13 @@
 - Power BI Dashboard
 
 ## Váradi Máté
-- csv files validation
-- Python pipeline backbone
-- Review rules
-- Modifying project structure
-- Unit tests
+- Raw .csv file validation
+- Basic business objects
+- Basic repository layer and mapping
+- Review rule assertion
+- Unit tests for rule assertion
+- Project structure
+- Cross check validation: 
+  - on the tinkerings of @Benjámin in sql, gemini extraction, report generation
+  - on the application of the Power Apps interface by @Imre
+- (Tears, Hair and raised eyebrows)

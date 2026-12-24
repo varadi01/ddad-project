@@ -50,7 +50,7 @@ This Power Automate flow automates report generation and notification whenever a
 7. Create file 1 (OneDrive): Archives the final converted file in OneDrive.
 8. Delete file (OneDrive): Removes the temporary html file to keep OneDrive clean.
 
-### Two ectensions
+### Two extensions
 <ol>
     <li>Power BI dashboard</li>
     <li>Continous Integration</li>
