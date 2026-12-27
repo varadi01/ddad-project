@@ -6,12 +6,14 @@
 - SQL queries
 - report generating
 - Continous Integration on GitHub Actions
-- Documentations
+- Backbone of documentation
+- Optional: I created a simple web application with React frontend and Flask connection with backend.
 
 ## Monori Imre
 - Power Apps
 - Power Automate Flows
 - Power BI Dashboard
+- Updating documentation (F3 flow)
 
 ## Váradi Máté
 - Raw .csv file validation
