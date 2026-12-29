@@ -64,7 +64,8 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
                 "CrewName": _get_attr(related_crew, CrewsCols.NAME),
                 "WorkDate": _get_attr(related_wo, WorkOrderCols.DATE),
                 "PlannedHours": _get_attr(related_wo, WorkOrderCols.PLANNEDHOURS),
-                "task_type": _get_attr(related_wo, WorkOrderCols.TT)
+                "task_type": _get_attr(related_wo, WorkOrderCols.TT),
+                "Description": _get_attr(related_wo, WorkOrderCols.REQTXT)
             }
         )
 
