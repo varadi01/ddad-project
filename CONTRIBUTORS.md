@@ -8,7 +8,6 @@
 - Continous Integration on GitHub Actions
 - Backbone of documentation
 - Optional: I created a simple web application with React frontend and Flask connection with backend.
-Nach dem DDAD-Projekt gehe Ich in die Klapsmühle
 
 ## Monori Imre
 - Power Apps

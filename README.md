@@ -10,14 +10,23 @@ data/*.csv ──► Python pipeline ──────────────�
                  ▼
             output/cases.csv ──► SharePoint list ──► Power Apps review app ──► F2 approval flow
                  │
-                 └─ run report (JSON) ──HTTP──► F1 Power Automate flow ──► Excel table + receipt
+                 └─ run report (JSON) ── Email sending (SMTP)──► F1 Power Automate flow ──► Excel table + receipt
 
 Team only: review decisions ──► back into SQLite ──► precision per rule ──► one rule tuned (feedback loop)
 ```
 ### Usage
 
-To run the pipeline and create products in './output'
+Clone & create virtual environment
+```bash
+git clone https://github.com/varadi01/ddad-project
+cd ddad-project/src
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
+
+To run the pipeline and create products in './output'
+```bash
 python main.py --scope team
 ```
 
@@ -54,6 +63,7 @@ This Power Automate flow automates report generation and notification whenever a
 <ol>
     <li>Power BI dashboard</li>
     <li>Continous Integration</li>
+    <li></li>
 </ol>
 
 

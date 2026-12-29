@@ -11,6 +11,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(BASE_DIR, "cases.csv")
 DB_PATH = os.path.join(BASE_DIR, "project_temp.sqlite")
 
+API_SECRET = os.environ.get("API_SECRET")
+
+
+
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
@@ -81,6 +85,13 @@ def init_db():
         conn.commit()
     conn.close()
 
+
+@app.before_request
+def check_auth():
+    if request.method == "OPTIONS":
+        return  # CORS preflight miatt
+    if not API_SECRET or request.headers.get("X-API-Key") != API_SECRET:
+        return jsonify({"error": "Unauthorized"}), 401
 
 @app.route("/api/cases", methods=["GET"])
 def list_cases():
