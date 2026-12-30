@@ -22,7 +22,6 @@ def main():
     )
 
     args = parser.parse_args()
-    args.scope = "team"
     if args.scope:
         print("Running Pipeline..")
         pipeline.run(args.scope)
