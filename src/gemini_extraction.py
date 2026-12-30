@@ -251,7 +251,7 @@ def extract(wo: pd.DataFrame):
             lambda value: normalize(value, field)
         )
 
-    export_data.to_csv(OUTPUT_DIR / "classified_work_orders.csv", index=False)
+    export_data.to_csv(OUTPUT_DIR / "classified_work_orders.csv", index=False, mode="w+")
 
     failed_count = (new_data["ExtractionStatus"] == "failed").sum()
 
@@ -309,6 +309,6 @@ def evaluate_dev_set():
         True: "true", False: "false"
     })
 
-    export_data.to_csv(OUTPUT_DIR / "llm_dev_eval.csv", index=False)
+    export_data.to_csv(OUTPUT_DIR / "llm_dev_eval.csv", index=False, mode="w+")
 
     return WorkOrderWrapper(df)

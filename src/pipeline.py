@@ -47,7 +47,7 @@ def run(scope):
     evaluation = evaluate_dev_set()
     print(evaluation)
 
-    working_df = pd.merge(word_orders.df, classified_wo.df, how="inner")
+    working_df = pd.merge(word_orders.df, classified_wo.df, how="inner", left_on="WorkOrderID", right_on="RecordID")
     _, case_count = assert_rules(working_df, crews, sites)
     
 

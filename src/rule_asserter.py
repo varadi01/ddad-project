@@ -39,7 +39,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     flags_df = pd.DataFrame(flags)
     flag_count = len(flags_df)
-    flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False)
+    flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False, mode="w+")
     if not is_test:
         insert_flags(session, flags_df)
 
@@ -70,7 +70,7 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
         )
 
     cases_df = pd.DataFrame(cases)
-    cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False)
+    cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False, mode="w+")
     if not is_test:
         insert_cases(session, cases_df)
     case_count = len(cases_df)
