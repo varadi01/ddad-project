@@ -1,0 +1,3 @@
+Version,RuleID,Setting,RuleFlags,ConfirmedFlags,NotConfirmedFlags,Precision,TotalCases
+before,R4,no overtime tolerance,18,,,,13
+after,R4,one hour overtime tolerance,16,,,,12
