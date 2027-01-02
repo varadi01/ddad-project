@@ -5,6 +5,17 @@ from src.dataaccess.enumeration import WorkOrderCols, WeatherCols, CrewsCols, Si
 import numpy as np
 from src.dataaccess.repository import get_sqlite_session, get_weather_data, insert_cases, insert_flags
 from src.file_service import OUTPUT_DIR
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+try:
+    opt_overtime = float(os.environ.get("TWEAKED_R4_OVERTIME_TOLERANCE"))
+    if not (type(opt_overtime) == float):
+        raise ValueError()
+except Exception:
+    opt_overtime = 0.
 
 def _get_attr(df_like, attr):
     try:
@@ -39,7 +50,11 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
 
     flags_df = pd.DataFrame(flags)
     flag_count = len(flags_df)
-    flags_df.to_csv(OUTPUT_DIR / "flags.csv", index=False, mode="w+")
+    flags_file_name = "flags.csv"
+    if opt_overtime != 0:
+
+        flags_file_name = "tuned/" + flags_file_name
+    flags_df.to_csv(OUTPUT_DIR / flags_file_name, index=False, mode="w+")
     if not is_test:
         insert_flags(session, flags_df)
 
@@ -70,7 +85,10 @@ def assert_rules(workOrdersDf: DataFrame, crews : CrewsWrapper, sites : SiteWrap
         )
 
     cases_df = pd.DataFrame(cases)
-    cases_df.to_csv(OUTPUT_DIR / "cases.csv", index=False, mode="w+")
+    cases_file_name = "cases.csv"
+    if opt_overtime != 0:
+        cases_file_name = "tuned/" + cases_file_name
+    cases_df.to_csv(OUTPUT_DIR / cases_file_name, index=False, mode="w+")
     if not is_test:
         insert_cases(session, cases_df)
     case_count = len(cases_df)
@@ -145,7 +163,7 @@ def _add_R3_flag(flags, row, related_site):
 
 def _add_R4_flag(flags, row, related_crew, orders_on_day):
     planned_hrs_sum = np.sum(pd.to_numeric(orders_on_day[WorkOrderCols.PLANNEDHOURS.value]))
-    if planned_hrs_sum > _get_attr(related_crew, CrewsCols.DAILYCAPHRS):
+    if planned_hrs_sum > _get_attr(related_crew, CrewsCols.DAILYCAPHRS) + opt_overtime:
         flag = {
             "RecordID": _get_attr(row, WorkOrderCols.ID),
             "RuleID": "R4",
