@@ -43,7 +43,8 @@ def base_wo(**overrides):
         mod.WorkOrderCols.OUTDOOR.value: False,
         mod.WorkOrderCols.WAH.value: False,
         mod.WorkOrderCols.HM.value: False,
-        mod.WorkOrderCols.TT.value: "SomeTask"
+        mod.WorkOrderCols.TT.value: "SomeTask",
+        mod.WorkOrderCols.REQTXT.value: "SomeRequestText"
     }
     data.update(overrides)
     return data
@@ -500,6 +501,7 @@ def test_assert_rules_writes_correct_flags_and_cases_csv(monkeypatch, tmp_path):
             "WorkDate": "2026-05-01",
             "PlannedHours": 6.0,
             "task_type": "SomeTask",
+            "Description": "SomeRequestText"
         },
         {
             "CaseID": "WO-2",
@@ -512,6 +514,7 @@ def test_assert_rules_writes_correct_flags_and_cases_csv(monkeypatch, tmp_path):
             "WorkDate": "2026-05-01",
             "PlannedHours": 6.5,
             "task_type": "SomeTask",
+            "Description": "SomeRequestText"
         },
     ])
     assert_frame_equal(actual_cases.reset_index(drop=True), expected_cases)
